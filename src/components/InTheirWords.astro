@@ -5,7 +5,7 @@ const reviews = [
   { quote: 'Clutter free and helps me stay focussed and calm, after chaotic days.', name: 'Ullaas M.', avatar: 'UM' },
 ];
 ---
-<section class="iw-section" id="reviews">
+<section class:list={["iw-section", { "iw-few": reviews.length <= 3 }]} id="reviews">
   <div class="bx-wrap iw-wrap">
     <h2 class="bx-title iw-heading">in their <span class="accent">words</span></h2>
     <div class="iw-carousel" aria-label="Customer reviews">

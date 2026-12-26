@@ -1,15 +1,21 @@
 ---
+// Flow lines: 44 soft waves, split into four groups that drift at different speeds.
+const lines = Array.from({ length: 44 }, (_, i) => {
+  const y = 10 + i * 15.8;
+  const swell = 70 + 45 * Math.sin(i * 0.35);
+  const shift = i * 9;
+  const d = `M-40 ${y.toFixed(1)} C ${220 + shift} ${(y - swell).toFixed(1)}, ${420 + shift} ${(y + swell).toFixed(1)}, ${680 + shift} ${y.toFixed(1)} S ${1130 + shift / 2} ${(y - swell).toFixed(1)}, 1480 ${(y + 12).toFixed(1)}`;
+  return { d, opacity: (0.16 + 0.2 * Math.abs(Math.sin(i * 0.55))).toFixed(2) };
+});
+const groups = [0, 1, 2, 3].map((g) => lines.filter((_, i) => i % 4 === g));
 ---
 <section class="pa-section" id="panic-arrives">
   <svg class="pa-flow" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-20 120 C 240 20, 420 220, 700 120 S 1120 10, 1460 130" fill="none" stroke="#8A4BE1" stroke-opacity="0.20" stroke-width="1.2" />
-    <path d="M-20 180 C 260 70, 450 270, 720 180 S 1140 70, 1460 190" fill="none" stroke="#8A4BE1" stroke-opacity="0.28" stroke-width="1.2" />
-    <path d="M-20 250 C 280 140, 500 350, 760 250 S 1160 150, 1460 260" fill="none" stroke="#8A4BE1" stroke-opacity="0.18" stroke-width="1.2" />
-    <path d="M-20 340 C 300 230, 520 440, 800 340 S 1180 240, 1460 350" fill="none" stroke="#8A4BE1" stroke-opacity="0.30" stroke-width="1.2" />
-    <path d="M-20 420 C 330 310, 560 520, 840 420 S 1210 320, 1460 430" fill="none" stroke="#8A4BE1" stroke-opacity="0.22" stroke-width="1.2" />
-    <path d="M-20 500 C 360 390, 600 600, 880 500 S 1280 400, 1460 510" fill="none" stroke="#8A4BE1" stroke-opacity="0.35" stroke-width="1.2" />
-    <path d="M-20 570 C 380 460, 620 680, 920 570 S 1330 460, 1460 580" fill="none" stroke="#8A4BE1" stroke-opacity="0.22" stroke-width="1.2" />
-    <path d="M-20 640 C 400 530, 660 730, 960 640 S 1360 530, 1460 650" fill="none" stroke="#8A4BE1" stroke-opacity="0.16" stroke-width="1.2" />
+    {groups.map((group) => (
+      <g fill="none" stroke="#8A4BE1" stroke-width="1.2">
+        {group.map((l) => <path d={l.d} stroke-opacity={l.opacity} vector-effect="non-scaling-stroke" />)}
+      </g>
+    ))}
   </svg>
   <div class="bx-wrap pa-grid">
     <div class="pa-copy">
