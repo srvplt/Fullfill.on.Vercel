@@ -228,3 +228,15 @@ h1, h2, h3, h4 { font-family: var(--font-urbanist); }
   .iw-few .iw-card { flex: 1 1 0; }
   .iw-few .iw-controls { display: none; }
 }
+
+/* Branded browser: the header blue also colours the mobile browser bar,
+   the overscroll area, the scrollbar and selected text. */
+html { background-color: #6C88DD; scrollbar-color: #582DE5 #C8CDFA; }
+.site-header { background-color: #6C88DD; }
+::selection { background: #582DE5; color: #fff; }
+
+/* Larger logo in the desktop header, lined up with the page content. */
+@media(min-width:940px) {
+  .site-header__logo { padding: 0; }
+  .site-header__logo img { width: 128px; }
+}
