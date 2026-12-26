@@ -3,7 +3,7 @@ const archetypes = [
   { name: 'The Driven but Drained', icon: '⚡' },
   { name: 'The Wired and Tired', icon: '🌙' },
   { name: 'The Midnight Thinker', icon: '💭' },
-  { name: 'The Lost in the Fog', icon: '🌫️' },
+  { name: 'The Lost in the Fog', icon: '☁️' },
   { name: 'The Heavy Hearted', icon: '💙' },
   { name: 'The Autopilot Aviator', icon: '🧭' },
   { name: 'The Silently Slipping', icon: '🍂' },
@@ -23,7 +23,7 @@ const archetypes = [
     </div>
     <div class="fa-grid">
       {archetypes.map((a) => (
-        <a href="https://fullfill.me/try" class="fa-card" aria-label={`Discover ${a.name} in the Fullfill app`}>
+        <a href="/try" class="fa-card" aria-label={`Discover ${a.name} in the Fullfill app`}>
           <span class="fa-card__icon" aria-hidden="true">{a.icon}</span>
           <h3>{a.name}</h3>
         </a>

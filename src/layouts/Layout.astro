@@ -6,7 +6,6 @@ import "../styles/brand.css";
 
 import appleTouchIcon from "../assets/images/apple-touch-icon.png";
 import favicon96 from "../assets/images/favicon-96x96.png";
-import faviconSvg from "../assets/images/favicon.svg";
 import faviconIco from "../assets/images/favicon.ico";
 
 interface Props {
@@ -21,8 +20,8 @@ interface Props {
 
 const {
   title = "Fullfill – Your Personal Trainer for a Happier Mind",
-  description = "Fullfill helps you build mental fitness, manage stress, reflect with an AI journal, and grow with practical tools for a calmer, more purposeful life.",
-  keywords = "Fullfill app, wellness app, mental fitness, emotional fitness, AI journal, self reflection app, stress relief app, personal growth, mindfulness, breathing exercises, sleep meditation",
+  description = "Fullfill helps you build mental wellness, manage stress, reflect with an AI journal, and grow with practical tools for a calmer, more purposeful life.",
+  keywords = "Fullfill app, mental wellness app, emotional fitness, AI journal, self reflection app, stress relief app, personal growth, mindfulness, breathing exercises, sleep meditation",
   author = "Fullfill Team",
   ogImage = "https://fullfill.me/images/og-image.jpg",
   ogTitle = title,
@@ -46,7 +45,6 @@ const absoluteOgImage = ogImage.startsWith('http://') || ogImage.startsWith('htt
 
     <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIcon.src} />
     <link rel="icon" type="image/png" sizes="96x96" href={favicon96.src} />
-    <link rel="icon" type="image/svg+xml" href={faviconSvg.src} />
     <link rel="shortcut icon" href={faviconIco.src} />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#113890" />
@@ -106,7 +104,7 @@ const absoluteOgImage = ogImage.startsWith('http://') || ogImage.startsWith('htt
         "@type": "Organization",
         "name": "Fullfill",
         "url": "https://fullfill.me/",
-        "logo": "https://fullfill.me/images/FinalLogoNameOnly.png",
+        "logo": "https://fullfill.me/images/fullfill-wordmark-navy.png",
         "sameAs": []
       }
     </script>
