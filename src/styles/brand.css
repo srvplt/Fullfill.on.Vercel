@@ -240,3 +240,68 @@ html { background-color: #6C88DD; scrollbar-color: #582DE5 #C8CDFA; }
   .site-header__logo { padding: 0; }
   .site-header__logo img { width: 128px; }
 }
+
+/* ── Review round, 26 Dec 2026 ── */
+
+/* Rotating word sits close under its title. */
+.exercise-banner__title { top: 38% !important; }
+.exercise-banner__label { top: calc(38% + 62px) !important; }
+@media(max-width:575px) { .exercise-banner__label { top: calc(38% + 56px) !important; } }
+
+/* 4C title takes the purple of the icons below it. */
+#brain-cortex .brain-cortex__title { color: var(--color-purple-deep) !important; -webkit-text-fill-color: var(--color-purple-deep) !important; }
+
+/* Get hooked: solid dark text. */
+#sec-get-hooked .gh-heading, #sec-get-hooked .gh-sub {
+  background: none !important;
+  color: var(--brand-navy) !important;
+  -webkit-text-fill-color: var(--brand-navy) !important;
+}
+
+@media(min-width:768px) {
+  #sec-get-hooked { padding-top: clamp(56px, 11svh, 110px) !important; padding-bottom: 32px !important; }
+  #sec-get-hooked .gh-sub { margin-bottom: clamp(24px, 4.5svh, 48px); }
+  /* Phones shrink on short screens so none is cut off. */
+  #sec-get-hooked .gh-phone-item { display: flex; justify-content: center; }
+  #sec-get-hooked .gh-phone-img { width: auto; max-width: 100%; max-height: calc(100svh - var(--site-header-height) - 300px); }
+
+  /* Fullfill is fun: smaller phone. */
+  .hf-phone-frame { width: 210px; height: 420px; border-width: 8px; border-radius: 32px; }
+  .hf-video-card { padding: 24px 16px; }
+}
+
+/* Ask Felix: larger Felix on desktop. */
+@media(min-width:992px) {
+  .ai-section__layout { gap: 20px; }
+  .ai-section__content { padding-top: 30px; }
+  .ai-section__desc { margin-top: 32px; }
+  .ai-section__image { flex-basis: 50%; max-width: 50%; }
+  .ai-section__book-img { width: 100%; max-width: none; height: min(620px, calc(100svh - var(--site-header-height) - 90px)); object-fit: cover; }
+}
+
+/* Peace of mind is a full panel; the reviews close the page and leave room for the footer. */
+.section-sticky-wrapper:has(> #peace-of-mind) { height: 140svh !important; }
+.section-sticky-wrapper:has(> #peace-of-mind) > #peace-of-mind { height: calc(100svh - var(--site-header-height)) !important; }
+.fullpage-sticky-wrapper:has(> #reviews),
+.fullpage-sticky-wrapper:has(> #reviews) > #reviews {
+  height: calc(100svh - var(--site-header-height) - var(--footer-height, 110px)) !important;
+}
+@media(max-width:767px) {
+  .section-sticky-wrapper:has(> #peace-of-mind) { height: 205svh !important; }
+  .section-sticky-wrapper:has(> #peace-of-mind) > #peace-of-mind { height: calc(100lvh - var(--site-header-height)) !important; }
+}
+@media(max-width:767px) {
+  .fun-section .hf-phone-frame { width: 168px !important; height: 336px !important; border-width: 7px; border-radius: 28px; }
+  #peace-of-mind .pom-inner { height: auto !important; min-height: 0 !important; justify-content: center !important; gap: 34px !important; }
+  #peace-of-mind .pom-content { flex: 0 0 auto !important; height: auto !important; gap: 24px; }
+  #peace-of-mind .pom-details { margin: 0 !important; }
+  #peace-of-mind .pom-adherence { margin-top: 26px !important; margin-inline: auto; }
+  #peace-of-mind .pom-card { transform: none; }
+}
+@media(max-width:767px) {
+  .fun-section .hf-container { height: 100%; min-height: 0 !important; justify-content: center !important; gap: 26px !important; }
+  .fun-section .hf-text-area, .fun-section .hf-phone-area { flex: 0 0 auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; }
+  .fun-section .hf-phone-frame { width: min(168px, 24svh) !important; height: min(336px, 48svh) !important; }
+  #peace-of-mind .pom-adherence { width: 100%; max-width: 290px; }
+}
+@media(max-width:767px) { #peace-of-mind { display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; } }

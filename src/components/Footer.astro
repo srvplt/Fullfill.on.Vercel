@@ -3,7 +3,7 @@ import "../styles/footer.css";
 import { Image } from "astro:assets";
 import logo from "../assets/images/fullfill-wordmark-white.png";
 
-const currentYear = new Date().getFullYear();
+const currentYear = Math.max(2027, new Date().getFullYear());
 ---
 
 <footer class="site-footer" id="footer">
