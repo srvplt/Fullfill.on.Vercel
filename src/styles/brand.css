@@ -229,10 +229,9 @@ h1, h2, h3, h4 { font-family: var(--font-urbanist); }
   .iw-few .iw-controls { display: none; }
 }
 
-/* Branded browser: the header blue also colours the mobile browser bar,
+/* Branded browser: the footer purple also colours the mobile browser bar,
    the overscroll area, the scrollbar and selected text. */
-html { background-color: #6C88DD; scrollbar-color: #582DE5 #C8CDFA; }
-.site-header { background-color: #6C88DD; }
+html { background-color: #5438A0; scrollbar-color: #582DE5 #C8CDFA; }
 ::selection { background: #582DE5; color: #fff; }
 
 /* Larger logo in the desktop header, lined up with the page content. */
@@ -321,3 +320,67 @@ html { background-color: #6C88DD; scrollbar-color: #582DE5 #C8CDFA; }
   .ai-section .ai-section__chat-cta { grid-area: 2 / 1; justify-self: start; position: relative; left: auto; bottom: auto; margin: 36px 0 0 27px !important; transform: translateX(-300px); }
   .ai-section.ai-in .ai-section__chat-cta { transform: none; }
 }
+
+/* ── Phone review, 26 Dec 2026 ── */
+
+/* Browser bar on phones: Safari takes the page and header background colour. */
+body { background-color: #5438A0 !important; }
+main { background-color: var(--color-bg-light); }
+.site-header { background-color: #5438A0 !important; }
+
+/* Larger logo in the phone header. */
+@media(max-width:939px) {
+  .site-header__logo { padding: 0; }
+  .site-header__logo img { width: 122px; }
+}
+
+/* 4C: card titles in the purple of the section title. */
+#brain-cortex .cortex-card__label {
+  color: var(--color-purple-deep) !important;
+  -webkit-text-fill-color: var(--color-purple-deep) !important;
+  font-weight: 700;
+}
+
+/* Have everything: text the same size as the other sections. */
+#have-everything .have-everything__desc { font-size: 18px !important; }
+@media(max-width:767px) { #have-everything .have-everything__desc { font-size: 16px !important; } }
+
+/* Content library: glass cards. */
+#premium-content .stat-card {
+  background: rgba(255,255,255,.2) !important;
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow: 0 10px 30px rgba(88,45,229,.1), inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+/* Panic: more air between title and text. */
+#panic-arrives .bx-text { margin-top: 36px !important; }
+@media(max-width:767px) { #panic-arrives .bx-text { margin-top: 28px !important; } }
+
+/* Peace of mind: dark, readable line. */
+#peace-of-mind .pom-content .pom-subtitle {
+  color: var(--brand-navy) !important;
+  -webkit-text-fill-color: var(--brand-navy) !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+}
+
+/* Reviews: whole boxes only, arrows at the outer edges. */
+.iw-row { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
+.iw-row .iw-carousel { flex: 1 1 0; min-width: 0; padding: 0; scroll-snap-type: x mandatory; }
+.iw-row .iw-grid { width: 100%; margin: 0 !important; gap: 18px !important; }
+.iw-row .iw-card { box-sizing: border-box; flex: 0 0 calc((100% - 36px) / 3); min-width: 0; }
+.iw-row .iw-arrow { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; line-height: 1; }
+@media(min-width:768px) and (max-width:1023px) { .iw-row .iw-card { flex-basis: calc((100% - 18px) / 2); } }
+@media(max-width:767px) {
+  .iw-wrap { padding: 0 10px; }
+  .iw-heading { text-align: center; }
+  .iw-row { gap: 8px; margin-top: 24px; }
+  .iw-row .iw-card { flex-basis: 100%; padding: 22px 20px !important; }
+  .iw-row .iw-card blockquote { font-size: 16px !important; line-height: 1.5 !important; }
+}
+@media(max-width:767px) and (max-height:640px), (max-width:340px) {
+  .iw-row .iw-card { padding: 14px !important; min-height: 0; }
+  .iw-row .iw-card .iw-person { margin-bottom: 10px; }
+  .iw-row .iw-card blockquote { font-size: 14px !important; line-height: 1.4 !important; }
+}
+#panic-arrives .bx-text { text-wrap: pretty; }

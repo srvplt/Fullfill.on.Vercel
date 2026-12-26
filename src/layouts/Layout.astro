@@ -47,8 +47,9 @@ const absoluteOgImage = ogImage.startsWith('http://') || ogImage.startsWith('htt
     <link rel="icon" type="image/png" sizes="96x96" href={favicon96.src} />
     <link rel="shortcut icon" href={faviconIco.src} />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#6C88DD" />
-    <meta name="msapplication-TileColor" content="#6C88DD" />
+    <!-- Footer purple in the browser bar. Newer iPhone Safari ignores this tag and uses the page and header background colours in brand.css. -->
+    <meta name="theme-color" content="#5438A0" />
+    <meta name="msapplication-TileColor" content="#5438A0" />
     <meta name="color-scheme" content="light" />
 
     <!-- Brand typography: Poppins body, Urbanist headings, Playfair Display accents. -->

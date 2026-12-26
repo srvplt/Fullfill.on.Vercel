@@ -12,85 +12,76 @@ const reviews = [
 ---
 <section class="iw-section" id="reviews">
   <div class="bx-wrap iw-wrap">
-    <h2 class="bx-title iw-heading">in their <span class="accent">words</span></h2>
-    <div class="iw-carousel" aria-label="Customer reviews">
-      <div class="iw-grid">
-        {/* The list is printed twice so the row can loop without a gap. */}
-        {[...reviews, ...reviews].map((r, i) => (
-          <figure class="iw-card" aria-label={r.name} aria-hidden={i >= reviews.length ? 'true' : undefined}>
-            <div class="iw-person">
-              <span class="iw-avatar" aria-hidden="true">{r.avatar}</span>
-              {r.name && <figcaption>{r.name}</figcaption>}
-            </div>
-            <blockquote>{r.quote}</blockquote>
-          </figure>
-        ))}
+    <h2 class="bx-title iw-heading">reviews from the <span class="accent">app store</span></h2>
+    <div class="iw-row">
+      <button class="iw-arrow" type="button" data-direction="-1" aria-label="Previous review">‹</button>
+      <div class="iw-carousel" aria-label="Customer reviews">
+        <div class="iw-grid">
+          {/* The list is printed twice so the row can loop without a gap. */}
+          {[...reviews, ...reviews].map((r, i) => (
+            <figure class="iw-card" aria-label={r.name} aria-hidden={i >= reviews.length ? 'true' : undefined}>
+              <div class="iw-person">
+                <span class="iw-avatar" aria-hidden="true">{r.avatar}</span>
+                {r.name && <figcaption>{r.name}</figcaption>}
+              </div>
+              <blockquote>{r.quote}</blockquote>
+            </figure>
+          ))}
+        </div>
       </div>
-    </div>
-    <div class="iw-controls" aria-label="Review carousel controls">
-      <button class="iw-arrow" type="button" data-direction="-1" aria-label="Scroll reviews left">‹</button>
-      <button class="iw-arrow" type="button" data-direction="1" aria-label="Scroll reviews right">›</button>
+      <button class="iw-arrow" type="button" data-direction="1" aria-label="Next review">›</button>
     </div>
   </div>
   <script>
+    // Moves one whole review at a time, so the row never rests on a cut-off box.
     const carousel = document.querySelector<HTMLElement>('#reviews .iw-carousel');
     const cards = document.querySelectorAll<HTMLElement>('#reviews .iw-card');
     if (carousel && cards.length > 1) {
-      const SPEED = 32; // pixels per second
+      const count = cards.length / 2;
       const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let loop = 0;      // width of one full set of reviews
-      let pos = 0;       // exact position; scrollLeft is rounded by some browsers
-      let push = 0;      // distance still to travel after an arrow click
-      let held = false;  // pointer over the row, or finger on it
-      let resumeAt = 0;
-      let last = 0;
       let visible = false;
+      let held = false;
+      let quietUntil = 0;
 
-      const measure = () => { loop = cards[cards.length / 2].offsetLeft - cards[0].offsetLeft; };
-      const wrap = (v: number) => (loop ? ((v % loop) + loop) % loop : v);
-      measure();
-      window.addEventListener('resize', measure);
+      const width = () => cards[1].offsetLeft - cards[0].offsetLeft;
+      const index = () => Math.round(carousel.scrollLeft / width());
+      const jump = (i: number) => carousel.scrollTo({ left: i * width(), behavior: 'instant' });
 
-      const step = (now: number) => {
-        if (!visible) return;
-        const dt = Math.min((now - last) / 1000, 0.1);
-        last = now;
-        // A swipe or trackpad moved the row: follow it.
-        if (Math.abs(carousel.scrollLeft - pos) > 2) pos = carousel.scrollLeft;
-        let move = 0;
-        if (push) {
-          move = Math.abs(push) < 1 ? push : push * Math.min(1, dt * 7);
-          push -= move;
-        } else if (!held && !still.matches && now > resumeAt) {
-          move = SPEED * dt;
-        }
-        if (move || (!held && now > resumeAt && pos >= loop)) {
-          pos = wrap(pos + move);
-          carousel.scrollLeft = pos;
-        }
-        requestAnimationFrame(step);
+      const go = (direction: number) => {
+        let i = index();
+        // Both halves are identical, so this jump cannot be seen.
+        if (direction > 0 && i >= count) jump((i -= count));
+        if (direction < 0 && i <= 0) jump((i += count));
+        carousel.scrollTo({ left: (i + direction) * width(), behavior: still.matches ? 'instant' : 'smooth' });
       };
-
-      new IntersectionObserver(([entry]) => {
-        const was = visible;
-        visible = entry.isIntersecting;
-        if (visible && !was) { measure(); last = performance.now(); requestAnimationFrame(step); }
-      }).observe(carousel);
-
-      const pause = () => { resumeAt = performance.now() + 1800; };
-      carousel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
-      carousel.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') held = false; });
-      carousel.addEventListener('touchstart', () => { held = true; push = 0; }, { passive: true });
-      ['touchend', 'touchcancel'].forEach((n) => carousel.addEventListener(n, () => { held = false; pause(); }, { passive: true }));
-      carousel.addEventListener('wheel', pause, { passive: true });
 
       document.querySelectorAll('#reviews .iw-arrow').forEach((button) => {
         button.addEventListener('click', () => {
-          const card = cards[1].offsetLeft - cards[0].offsetLeft;
-          push += Number(button.getAttribute('data-direction') || 1) * card;
-          pause();
+          quietUntil = Date.now() + 10000;
+          go(Number(button.getAttribute('data-direction') || 1));
         });
       });
+
+      // After a swipe, step back into the first half so there is always a next review.
+      let settle = 0;
+      carousel.addEventListener('scroll', () => {
+        window.clearTimeout(settle);
+        settle = window.setTimeout(() => { if (!held && index() >= count) jump(index() - count); }, 160);
+      }, { passive: true });
+
+      carousel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
+      carousel.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') held = false; });
+      carousel.addEventListener('touchstart', () => { held = true; }, { passive: true });
+      ['touchend', 'touchcancel'].forEach((n) => carousel.addEventListener(n, () => {
+        held = false;
+        quietUntil = Date.now() + 10000;
+      }, { passive: true }));
+
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.5 }).observe(carousel);
+      window.addEventListener('resize', () => jump(index() % count));
+      window.setInterval(() => {
+        if (visible && !held && !still.matches && !document.hidden && Date.now() > quietUntil) go(1);
+      }, 5000);
     }
   </script>
 </section>
