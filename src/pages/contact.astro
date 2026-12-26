@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import FormFields from '../components/FormFields.astro';
 
-const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/fullfill/main/images/${name}`;
+import contactPhoto from '../assets/images/pages/contact-moment.webp';
 ---
 
 <Layout
@@ -15,7 +15,7 @@ const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/ful
     <section class="contact-main">
       <div class="contact-inner">
         <div class="contact-image">
-          <img src={oldImage('photo-1604881988758-f76ad2f7aac1.jpeg')} alt="A calm moment of reflection" />
+          <img src={contactPhoto.src} alt="A calm moment of reflection" />
         </div>
         <div class="contact-copy">
           <h2>we'd love to hear from you</h2>

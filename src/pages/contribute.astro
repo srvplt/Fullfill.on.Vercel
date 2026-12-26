@@ -2,7 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import FormFields from '../components/FormFields.astro';
 import fullfillIcon from '../assets/images/fullfill-wordmark-white.png';
-const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/fullfill/main/images/${name}`;
+import heroPhone from '../assets/images/pages/contribute-phone.webp';
+import shape from '../assets/images/pages/contribute-shape.webp';
+import podcastPhoto from '../assets/images/pages/contribute-podcast.webp';
 ---
 
 <Layout
@@ -14,7 +16,7 @@ const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/ful
   <div class="legacy-contribute">
     <section class="hero">
       <div class="hero-inner">
-        <div class="hero-phone"><img src={oldImage('01TopImagePhone.png')} alt="Fullfill wellness app" /></div>
+        <div class="hero-phone"><img src={heroPhone.src} alt="Fullfill wellness app" /></div>
         <div class="hero-copy">
           <h1>contribute to a<br />happier community</h1>
           <a class="button button-light" href="#contribute-form">GET IN TOUCH</a>
@@ -25,13 +27,13 @@ const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/ful
     <div class="fullpage-sticky-wrapper"><section class="feature feature-white">
       <div class="feature-inner">
         <div class="feature-copy">
-          <h2>get featured on Fullfill</h2>
-          <p>Host your podcast episodes or guided meditation sessions on Fullfill. We’ll feature you, with direct links to your social channel or website - helping you grow your audience.</p>
+          <h2>get featured on fullfill</h2>
+          <p>host your podcast episodes or guided meditation sessions on fullfill. we’ll feature you, with direct links to your social channel or website, so your audience grows too.</p>
           <a class="button button-blue" href="#contribute-form">GET FEATURED</a>
         </div>
         <div class="feature-art feature-art-phone">
-          <img class="shape" src={oldImage('shape-08.png')} alt="" />
-          <div class="circle" style={`background-image:url('${oldImage('photo-1593697909683-bccb1b9e68a4.jpeg')}')`}></div>
+          <img class="shape" src={shape.src} alt="" />
+          <div class="circle" style={`background-image:url('${podcastPhoto.src}')`}></div>
         </div>
       </div>
     </section></div>
@@ -41,7 +43,7 @@ const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/ful
         <div class="feature-spacer"></div>
         <div class="feature-copy feature-copy-light">
           <h2>write. share. grow</h2>
-          <p>Publish your wellness articles, reflections, or insights on Fullfill. We’ll back link all content to your blog. Expand your readership and inspire a wider community.</p>
+          <p>publish your wellness articles, reflections, or insights on fullfill. we’ll link everything back to your blog. expand your readership and inspire a wider community.</p>
           <a class="button button-dark" href="#contribute-form">GET FEATURED</a>
         </div>
       </div>
@@ -51,7 +53,7 @@ const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/ful
       <div class="feature-inner">
         <div class="feature-copy">
           <h2>reach new clients</h2>
-          <p>List your practice on Fullfill and connect with new clients seeking trusted professionals. We’ll showcase your profile including links to your site or booking platform.</p>
+          <p>list your practice on fullfill and connect with new clients looking for trusted professionals. we’ll showcase your profile, with links to your site or booking platform.</p>
           <a class="button button-blue-outline" href="#contribute-form">GET LISTED</a>
         </div>
         <div class="clients-art"></div>
@@ -105,9 +107,9 @@ const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/ful
   .legacy-contribute .hero{height:calc(100dvh - var(--site-header-height)) !important;min-height:0 !important;max-height:calc(100dvh - var(--site-header-height)) !important;background:var(--gradient-light);overflow:hidden;position:relative}.legacy-contribute .hero::before{content:"";position:absolute;inset:0;background-image:url('/heart-pattern.svg');background-repeat:space;background-size:88px 88px;background-position:center;opacity:.09;pointer-events:none;z-index:0;transform:rotate(-18deg) scale(1.4);inset:-20%}.legacy-contribute .hero-inner,.feature-inner,.form-inner{width:min(1200px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:inherit}.legacy-contribute .hero-inner{height:100%;min-height:0;position:relative;z-index:1}.hero-phone{display:flex;align-items:flex-end;justify-content:center;min-height:0;overflow:hidden}.hero-phone img{width:auto;max-width:none;max-height:none;height:min(78svh, 650px);object-fit:contain;margin-top:0;margin-bottom:0;transform:scale(1);transform-origin:center bottom}.hero-copy{align-self:center;padding:40px 20px 40px 0;color:#fff;transform:translateY(11vh)}.hero-copy h1{font-size:2.5rem;line-height:1.12;margin-bottom:34px}.hero-copy p{max-width:570px;font-size:1.5rem;line-height:1.4;margin-bottom:34px}
   .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 35px 10px;border:0;border-radius:50px;text-decoration:none;text-transform:uppercase;font-size:.875rem;font-weight:700;letter-spacing:1px;transition:transform .2s ease}.button:hover{transform:translateY(-2px)}.button-light,.button-blue,.button-blue-outline,.button-dark,.button-submit{background:var(--btn-bg);color:#fff}.button:hover{background:var(--btn-bg-hover);color:#fff}
   .feature{overflow:hidden}.feature-white{background:#fff}.feature-inner{min-height:640px}.feature-copy{align-self:center;padding:40px 30px 40px 0;color:#3d4268}.feature-copy h2{font-size:2.5rem;line-height:1.15;margin-bottom:30px}.feature-white .feature-copy h2{color:var(--color-brand)}.feature-copy p{font-size:1.25rem;line-height:1.6;margin-bottom:30px}.feature-art{position:relative;min-height:636px;display:flex;align-items:center;justify-content:center}.feature-art .shape{width:min(614px,100%);height:auto}.feature-art .circle{position:absolute;width:450px;height:450px;border-radius:50%;background-size:cover;background-position:center}
-  .feature-blogging{min-height:740px;background-image:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.12)),url('https://raw.githubusercontent.com/srvplt/fullfill/main/images/is-blogging-still-relevant.jpg');background-size:cover;background-position:center}.feature-blogging .feature-inner{min-height:740px}.feature-copy-light{color:#fff;padding-left:20px;padding-right:0}.feature-copy-light h2{margin-bottom:20px}.feature-copy-light p{max-width:560px}
-  .feature-clients{background:#fff}.feature-clients .feature-inner{min-height:640px}.clients-art{min-height:540px;align-self:center;border-radius:18px;background-image:linear-gradient(135deg,rgba(94,97,214,.38),rgba(86,105,230,.34)),url('https://raw.githubusercontent.com/srvplt/fullfill/main/images/Man-therapy.webp');background-repeat:no-repeat;background-position:center;background-size:cover;opacity:1}
-  .contribute-form{background:var(--gradient-light);color:#fff;overflow:hidden;position:relative;top:auto;height:calc(100dvh - var(--site-header-height) - var(--footer-height, 100px));min-height:0}.form-inner{height:100%;min-height:0} .form-copy{align-self:start;padding:clamp(24px,6vh,60px) 50px 40px 0}.form-copy h2{font-size:2.5rem;line-height:1.15;margin-bottom:40px;color:#fff}.legacy-form{width:100%;max-width:600px}.legacy-form input:not([type='hidden']),.legacy-form textarea{width:100%;display:block;padding:12px 0;margin-bottom:22px;border:0;border-bottom:2px solid rgba(255,255,255,.75);border-radius:0;background:transparent;color:#fff;font:400 1rem var(--font-urbanist);outline:none}.legacy-form input::placeholder,.legacy-form textarea::placeholder{color:#fff;opacity:.9}.legacy-form textarea{resize:vertical}.legacy-form [data-netlify-recaptcha='true']{margin:0 0 20px}.button-submit{background:var(--btn-bg);color:#fff;cursor:pointer}.hidden-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.form-art{min-height:0;background-image:url('https://raw.githubusercontent.com/srvplt/fullfill/main/images/01TopImagePhone2.png');background-repeat:no-repeat;background-position:center bottom;background-size:contain}
+  .feature-blogging{min-height:740px;background-image:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.12)),url('../assets/images/pages/contribute-writing.webp');background-size:cover;background-position:center}.feature-blogging .feature-inner{min-height:740px}.feature-copy-light{color:#fff;padding-left:20px;padding-right:0}.feature-copy-light h2{margin-bottom:20px}.feature-copy-light p{max-width:560px}
+  .feature-clients{background:#fff}.feature-clients .feature-inner{min-height:640px}.clients-art{min-height:540px;align-self:center;border-radius:18px;background-image:linear-gradient(135deg,rgba(94,97,214,.38),rgba(86,105,230,.34)),url('../assets/images/pages/contribute-clients.webp');background-repeat:no-repeat;background-position:center;background-size:cover;opacity:1}
+  .contribute-form{background:var(--gradient-light);color:#fff;overflow:hidden;position:relative;top:auto;height:calc(100dvh - var(--site-header-height) - var(--footer-height, 100px));min-height:0}.form-inner{height:100%;min-height:0} .form-copy{align-self:start;padding:clamp(24px,6vh,60px) 50px 40px 0}.form-copy h2{font-size:2.5rem;line-height:1.15;margin-bottom:40px;color:#fff}.legacy-form{width:100%;max-width:600px}.legacy-form input:not([type='hidden']),.legacy-form textarea{width:100%;display:block;padding:12px 0;margin-bottom:22px;border:0;border-bottom:2px solid rgba(255,255,255,.75);border-radius:0;background:transparent;color:#fff;font:400 1rem var(--font-urbanist);outline:none}.legacy-form input::placeholder,.legacy-form textarea::placeholder{color:#fff;opacity:.9}.legacy-form textarea{resize:vertical}.legacy-form [data-netlify-recaptcha='true']{margin:0 0 20px}.button-submit{background:var(--btn-bg);color:#fff;cursor:pointer}.hidden-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.form-art{min-height:0;background-image:url('../assets/images/pages/contribute-phone-form.webp');background-repeat:no-repeat;background-position:center bottom;background-size:contain}
   @media(max-width:991px){.legacy-contribute .hero{height:calc(100svh - var(--site-header-height)) !important;min-height:0 !important;max-height:calc(100svh - var(--site-header-height)) !important}.hero-inner,.feature-inner,.form-inner{grid-template-columns:1fr}.legacy-contribute .hero-inner{height:100%;min-height:0}.hero-phone{height:52%;min-height:0}.hero-phone img{height:100%;width:auto;max-width:none;max-height:100%;object-fit:contain;margin:0}.hero-copy{padding:45px 20px 70px;text-align:center;transform:none}.hero-copy p{margin-left:auto;margin-right:auto}.feature-inner{min-height:auto}.feature-copy{text-align:center;padding:70px 25px 25px}.feature-art{min-height:500px}.feature-art .circle{width:425px;height:425px}.feature-blogging .feature-inner{min-height:740px}.feature-spacer{display:none}.feature-copy-light{text-align:left;align-self:start;padding:120px 25px 50px}.feature-clients .feature-inner{min-height:auto}.clients-art{min-height:420px;margin:0 25px 60px}.form-inner{min-height:0;height:100%;align-items:center}.form-copy{padding:28px 25px 20px}.form-copy h2{text-align:center;margin-bottom:22px}.form-art{min-height:0;height:100%;background-position:center center}}
   @media(max-width:575px){.legacy-contribute .hero{height:calc(100svh - var(--site-header-height)) !important;min-height:0 !important;max-height:calc(100svh - var(--site-header-height)) !important}.hero-inner,.feature-inner,.form-inner{width:100%}.legacy-contribute .hero-inner{height:100%;min-height:0}.hero-phone{height:52%;min-height:0;align-items:flex-end}.hero-phone img{height:100%;width:auto;max-width:none;max-height:100%;object-fit:contain;margin:0}.hero-copy{padding:0 29px 28px;transform:none}.hero-copy h1{font-size:1.875rem}.hero-copy p{font-size:1rem;margin-bottom:28px}.feature-copy{padding:55px 29px 0}.feature-copy h2{font-size:1.875rem}.feature-copy p{font-size:1rem}.feature-art{min-height:291px}.feature-art .shape{width:100%}.feature-art .circle{width:185px;height:185px}.feature-blogging,.feature-blogging .feature-inner{min-height:650px}.feature-copy-light{padding:80px 29px 40px}.feature-clients .feature-copy{padding-bottom:35px}.clients-art{min-height:300px;margin:0 29px 50px}.contribute-form{height:calc(100dvh - var(--site-header-height) - var(--footer-height, 100px));min-height:0}.form-inner{min-height:0;height:100%;align-items:center}.form-copy{padding:20px 29px 16px}.form-copy h2{font-size:1.875rem;margin-bottom:18px;color:var(--btn-bg)}.legacy-form input:not([type='hidden']),.legacy-form textarea{margin-bottom:14px;padding:8px 0}.legacy-form textarea{rows:3}.form-art{min-height:0;height:100%;background-position:center center}}
 
@@ -234,7 +236,7 @@ const oldImage = (name: string) => `https://raw.githubusercontent.com/srvplt/ful
   /* Contributor sections: clear contrast and a simple mark beneath the form title. */
   .legacy-contribute .feature-white .feature-copy h2 { color: var(--color-brand); }
   .legacy-contribute .feature-white .feature-copy p { color: var(--color-brand); }
-  .legacy-contribute .feature-blogging { background-image: linear-gradient(120deg, rgba(94,97,214,.58), rgba(95,66,197,.48) 52%, rgba(106,119,255,.42)), url('https://raw.githubusercontent.com/srvplt/fullfill/main/images/is-blogging-still-relevant.jpg'); }
+  .legacy-contribute .feature-blogging { background-image: linear-gradient(120deg, rgba(94,97,214,.58), rgba(95,66,197,.48) 52%, rgba(106,119,255,.42)), url('../assets/images/pages/contribute-writing.webp'); }
   .legacy-contribute .feature-blogging .feature-copy-light h2 { color: #fff; }
   .legacy-contribute .feature-clients .feature-copy h2 { color: #3d4268; }
   .legacy-contribute .contribute-title-icon {
