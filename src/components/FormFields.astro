@@ -1,0 +1,54 @@
+---
+// Shared parts of the contact, contribute and corporate forms.
+// Messages go through Web3Forms, which works on every domain. The access key is
+// public by design: it only allows sending to the inbox it was created for.
+interface Props { subject: string }
+const { subject } = Astro.props;
+---
+<input type="hidden" name="access_key" value="e8b5de45-4983-47e2-b5b2-b401bfa284d6" />
+<input type="hidden" name="subject" value={subject} />
+<input type="hidden" name="from_name" value="Fullfill website" />
+<input type="checkbox" name="botcheck" class="ff-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+<style is:global>
+  .ff-botcheck { display: none !important; }
+  .ff-form-status { margin: 14px 0 0 !important; font-family: var(--font-urbanist); font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .ff-form-status:empty { display: none; }
+  /* The contribute panel has a fixed height: let it grow so the reply is never cut off. */
+  .contribute-form:has(.ff-form-status:not(:empty)), .contribute-form:has(.ff-form-status:not(:empty)) .form-inner { height: auto !important; }
+  form[data-ff-form] button[disabled] { opacity: .65; cursor: default; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-ff-form]').forEach((form) => {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const status = document.createElement('p');
+    status.className = 'ff-form-status';
+    status.setAttribute('role', 'status');
+    form.append(status);
+    const label = button?.textContent ?? '';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!button || button.disabled) return;
+      const data = new FormData(form);
+      data.append('sent from', window.location.hostname + window.location.pathname);
+      button.disabled = true;
+      button.textContent = 'sending…';
+      status.textContent = '';
+      try {
+        const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error('not sent');
+        form.reset();
+        status.textContent = 'thank you. your message is on its way to us.';
+      } catch {
+        // The text stays in the form so nothing has to be typed again.
+        status.textContent = 'sorry, that did not send. please try again or email hello@fullfill.me';
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  });
+</script>

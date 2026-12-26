@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FormFields from '../components/FormFields.astro';
 import corpPhoneImage from '../assets/images/02.profilepage.png';
 const teamPhotoUrl = 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2400&q=85';
 import learnIcon from '../assets/images/2222366-26491e6d.png';
@@ -107,20 +108,17 @@ import growIcon from '../assets/images/3234841-33a8600d.png';
         <form
           name="corporate-enrollment"
           method="POST"
-          data-netlify="true"
-          data-netlify-recaptcha="true"
-          netlify-honeypot="bot-field"
+          action="https://api.web3forms.com/submit"
+          data-ff-form
           class="corp-form"
         >
-          <input type="hidden" name="form-name" value="corporate-enrollment" />
-          <p class="corp-hidden-field"><label>Don’t fill this out if you’re human: <input name="bot-field" /></label></p>
+          <FormFields subject="New corporate enquiry" />
           <label for="corp-name">Your name</label>
           <input id="corp-name" type="text" name="name" placeholder="How should we address you?" autocomplete="name" required />
           <label for="corp-email">Work email</label>
           <input id="corp-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required />
           <label for="corp-message">Tell us about your team</label>
           <textarea id="corp-message" name="message" rows="4" placeholder="Team size, what you’re looking for, or any questions…" required></textarea>
-          <div data-netlify-recaptcha="true"></div>
           <button class="corp-button" type="submit">SEND ENQUIRY</button>
         </form>
       </div>
