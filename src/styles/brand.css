@@ -331,10 +331,10 @@ main { background-color: var(--color-bg-light); }
 /* Larger logo in the phone header. */
 @media(max-width:939px) {
   .site-header__logo { padding: 0; }
-  .site-header__logo img { width: 122px; }
+  .site-header__logo img { width: 102px; }
 }
 
-/* 4C: card titles in the purple of the section title. */
+/* 4C: section and card titles in brand navy. */
 #brain-cortex .cortex-card__label {
   color: var(--color-purple-deep) !important;
   -webkit-text-fill-color: var(--color-purple-deep) !important;
@@ -364,7 +364,7 @@ main { background-color: var(--color-bg-light); }
   font-weight: 500 !important;
 }
 
-/* Reviews: whole boxes only, arrows at the outer edges. */
+/* Reviews: whole boxes only, arrows below. */
 .iw-row { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
 .iw-row .iw-carousel { flex: 1 1 0; min-width: 0; padding: 0; scroll-snap-type: x mandatory; }
 .iw-row .iw-grid { width: 100%; margin: 0 !important; gap: 18px !important; }
@@ -384,3 +384,26 @@ main { background-color: var(--color-bg-light); }
   .iw-row .iw-card blockquote { font-size: 14px !important; line-height: 1.4 !important; }
 }
 #panic-arrives .bx-text { text-wrap: pretty; }
+
+/* ── Second phone review, 26 Dec 2026 ── */
+.hero__logo { width: 165px !important; }
+@media(max-width:767px) { .hero__logo { width: 126px !important; } }
+
+#brain-cortex .brain-cortex__title, #brain-cortex .cortex-card__label {
+  color: var(--brand-navy) !important;
+  -webkit-text-fill-color: var(--brand-navy) !important;
+}
+
+/* Panic text in the same font and size as every other section. */
+#panic-arrives .bx-text { font-family: var(--font-urbanist) !important; font-size: 18px !important; line-height: 1.5 !important; }
+@media(max-width:767px) { #panic-arrives .bx-text { font-size: 16px !important; } }
+
+/* Archetype icons keep a soft version of their own colour. */
+.fa-card__icon { filter: saturate(.8) drop-shadow(0 1px 3px rgba(14,47,121,.25)) !important; opacity: 1 !important; }
+
+/* Reviews: drawn portraits and arrows below the box. */
+.iw-avatar { width: 52px; height: 52px; flex-basis: 52px; overflow: hidden; }
+.iw-avatar svg { display: block; width: 100%; height: 100%; }
+.iw-controls { gap: 16px; margin-top: 20px; }
+.iw-controls .iw-arrow { width: 44px; height: 44px; padding: 0; line-height: 1; }
+@media(max-width:767px) { .iw-wrap { padding: 0 20px; } .iw-controls { margin-top: 16px; } }
