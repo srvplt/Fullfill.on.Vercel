@@ -157,7 +157,7 @@
 }
 
 /* ── Colours and details ── */
-#brain-cortex .cortex-card__icon { background: #3E6FE3 !important; }
+#brain-cortex .cortex-card__icon { background: var(--brand-4c) !important; }
 #premium-content .stat-card__icon { background: var(--brand-cta) !important; }
 #premium-content .premium__title, #premium-content .stat-card__number, #premium-content .stat-card__label {
   color: var(--brand-cta) !important;

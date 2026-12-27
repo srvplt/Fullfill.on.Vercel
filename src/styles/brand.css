@@ -2,6 +2,7 @@
   --brand-navy: #0E2F79;
   --brand-violet: #582DE5;
   --brand-cta: #5E61D6;
+  --brand-4c: #3E6FE3;
   --brand-cta-hover: #4A4DC2;
 }
 .accent {
@@ -140,7 +141,7 @@
 .iw-person { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
 .iw-avatar { flex:0 0 44px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:linear-gradient(135deg,#b8a2ff,#5842a5); font-size:12px; font-weight:700; border:2px solid rgba(255,255,255,.55); }
 .iw-card figcaption { color:#fff !important; }
-.iw-controls { display:flex; justify-content:center; align-items:center; }
+.iw-controls { display:flex; justify-content:space-between; align-items:center; }
 .iw-arrow { border:1px solid rgba(255,255,255,.5); background:transparent; color:#fff; border-radius:50%; font-size:24px; cursor:pointer; }
 
 /* Archetypes: two rows of five on tablet and desktop. Phones keep two columns. */
@@ -270,8 +271,8 @@ main { background-color: var(--color-bg-light); }
 }
 
 /* Panic: more air between title and text. */
-#panic-arrives .bx-text { margin-top: 36px; }
-@media(max-width:767px) { #panic-arrives .bx-text { margin-top: 28px; } }
+#panic-arrives .bx-text { margin-top: 56px; }
+@media(max-width:767px) { #panic-arrives .bx-text { margin-top: 44px; } }
 
 /* Peace of mind: dark, readable line. */
 #peace-of-mind .pom-content .pom-subtitle {
@@ -338,8 +339,8 @@ main { background-color: var(--color-bg-light); }
 
 /* 4C titles in brand book blue. */
 #brain-cortex .brain-cortex__title, #brain-cortex .cortex-card__label {
-  color: #3E6FE3 !important;
-  -webkit-text-fill-color: #3E6FE3 !important;
+  color: var(--brand-4c) !important;
+  -webkit-text-fill-color: var(--brand-4c) !important;
 }
 
 /* Seamless browser bars. A browser bar can only be one flat colour, so on phones the
