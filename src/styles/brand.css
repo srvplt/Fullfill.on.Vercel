@@ -2,7 +2,7 @@
   --brand-navy: #0E2F79;
   --brand-violet: #582DE5;
   --brand-cta: #5E61D6;
-  --brand-4c: #3E6FE3;
+  --brand-4c: var(--brand-cta);
   --brand-cta-hover: #4A4DC2;
 }
 .accent {
