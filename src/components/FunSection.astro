@@ -34,7 +34,7 @@ const cards = await Promise.all([
       <div class="hf-phone-frame">
         {cards.map((c, i) => (
           <div class:list={['hf-video-card', { active: i === 0 }]}
-            style={`background-image: linear-gradient(transparent 55%, rgba(0,0,0,0.6)), url('${c.url}')`}>
+            data-bg={`linear-gradient(transparent 55%, rgba(0,0,0,0.6)), url('${c.url}')`}>
             <p>{c.label}</p>
           </div>
         ))}

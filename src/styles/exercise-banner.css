@@ -1,15 +1,8 @@
 .exercise-banner-wrapper {
-  display: block;
   position: relative;
-  height: 160vh;
 }
 
 .exercise-banner {
-  position: -webkit-sticky !important;
-  position: sticky !important;
-  top: var(--site-header-height);
-  height: calc(100vh - var(--site-header-height)) !important;
-  min-height: unset !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,51 +11,16 @@
   width: 100%;
 }
 
-@media (max-width: 1199px) {
-  .exercise-banner-wrapper {
-    height: 160svh;
-  }
-
-  .exercise-banner {
-    top: var(--site-header-height) !important;
-    height: calc(100svh - var(--site-header-height)) !important;
-  }
-}
-
-@media (max-width: 575px) {
-  .exercise-banner {
-    top: var(--site-header-height) !important;
-    height: calc(100svh - var(--site-header-height)) !important;
-  }
-}
-
 .exercise-banner__bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
 }
 
 .exercise-banner__bg--bottom {
   z-index: 0;
-  opacity: 1;
-}
-
-.exercise-banner__bg--top {
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.exercise-banner__flash {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: rgba(255, 255, 255, 0.55);
-  opacity: 0;
-  pointer-events: none;
 }
 
 .exercise-banner__overlay {
@@ -78,89 +36,28 @@
   z-index: 4;
   color: var(--color-white);
   padding: 0 20px;
-  display: block;
-  transform: none;
   pointer-events: none;
 }
 
 .exercise-banner__label {
-  position: absolute;
-  top: 50%;
-  left: 20px;
-  right: 20px;
-  transform: translateY(-50%);
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 54px;
   font-weight: 700;
   font-style: italic;
   line-height: 1.05;
-  color: var(--color-white);
-  margin: 0 0 0;
-  max-width: 90%;
   transition: opacity 0.15s ease;
 }
 
 .exercise-banner__title {
-  font-family: var(--font-urbanist);
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.05;
-  color: var(--color-white);
-  margin: 0;
-  max-width: 900px;
   text-shadow: 0 4px 32px rgba(0, 0, 0, 0.30);
   transition: opacity 0.15s ease;
 }
 
 @media (max-width: 767px) {
-  .exercise-banner {
-    height: 100vh;
-    min-height: 500px;
-  }
-
-  .exercise-banner__title { top: 16%; left: 20px; right: 20px; }
 
   .exercise-banner__label { font-size: 42px; }
 }
 
-@media (max-width: 575px) {
-  .exercise-banner {
-    min-height: 420px;
-  }
-
-  .exercise-banner__title { top: 14%; left: 16px; right: 16px; }
-
-  .exercise-banner__label { font-size: 38px; }
-}
-
-/* Keep the headline in the top content band, independent of the rotating label. */
-.exercise-banner__content {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-}
-.exercise-banner__title {
-  position: absolute;
-  top: 36px;
-  left: 20px;
-  right: 20px;
-  width: auto;
-  margin: 0 auto;
-  padding: 0 8px;
-  text-align: center;
-}
-@media (max-width: 575px) {
-  .exercise-banner__title {
-    top: 28px;
-    left: 16px;
-    right: 16px;
-    padding: 0 4px;
-  }
-}
-
-
 /* Rotating hero: images change directly without a fade or flash. */
-.exercise-banner__bg--top,
-.exercise-banner__flash { display: none !important; }
 .exercise-banner__bg--bottom { transition: none !important; }
 .exercise-banner__label { transition: none !important; }

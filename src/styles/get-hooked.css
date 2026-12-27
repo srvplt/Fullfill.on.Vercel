@@ -1,32 +1,11 @@
 .gh-section {
-  padding: 80px 0 100px;
   text-align: center;
-  overflow: hidden;
-}
-
-.gh-container {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 24px;
 }
 
 /* ── Typography ── */
-.gh-heading {
-  font-family: var(--font-urbanist);
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--color-brand-mid);
-  margin: 0 0 16px;
-}
 
 .gh-sub {
-  font-family: var(--font-urbanist);
-  font-size: 20px;
-  color: var(--color-brand);
   margin: 0 auto 52px;
-  max-width: 680px;
-  line-height: 1.5;
 }
 
 /* ── Scroll-triggered entrance animation ── */
@@ -56,7 +35,6 @@
   gap: 40px;
   align-items: flex-end;
   max-width: 900px;
-  margin: 0 auto;
 }
 
 .gh-phone-item {
@@ -92,77 +70,15 @@
 }
 
 .gh-phone-img {
-  width: 100%;
   height: auto;
-  display: block;
   border-radius: 10px;
-}
-
-/* ── Responsive ── */
-@media (max-width: 991px) {
-  .gh-heading {
-    font-size: 34px;
-  }
-
-  .gh-sub {
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 767px) {
-  .gh-section {
-    padding: 60px 0 72px;
-  }
-
-  .gh-heading {
-    font-size: 32px;
-  }
-
-  .gh-sub {
-    font-size: 17px;
-    margin-bottom: 36px;
-  }
-
-  .gh-phones {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-}
-
-@media (max-width: 575px) {
-  .gh-section {
-    padding: 48px 0 60px;
-  }
-
-  .gh-heading {
-    font-size: 28px;
-  }
-
-  .gh-sub {
-    font-size: 15px;
-    margin-bottom: 30px;
-  }
-
-  .gh-phones {
-    gap: 10px;
-  }
 }
 
 /* Mobile: show complete phone screenshots instead of clipping their edges. */
 @media (max-width: 767px) {
-  .gh-section {
-    overflow: hidden;
-  }
-
-  .gh-container {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
 
   .gh-phones {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    max-width: 390px;
     align-items: center;
   }
 
@@ -175,21 +91,6 @@
   }
 
   .gh-phone-img {
-    width: 100%;
-    height: auto;
-    max-height: calc(50dvh - 120px);
     object-fit: contain;
-    object-position: center;
-  }
-}
-
-@media (max-width: 575px) {
-  .gh-phones {
-    gap: 9px;
-    max-width: 350px;
-  }
-
-  .gh-phone-img {
-    max-height: calc(50dvh - 105px);
   }
 }

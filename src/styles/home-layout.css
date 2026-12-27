@@ -1,0 +1,226 @@
+/* Home page layout. One place decides where titles, content and edges sit.
+
+   1. Title above content: the title starts at --title-top, the content is centred below it.
+   2. Text beside a picture (desktop): both sides are centred vertically. On phones they stack and follow rule 1.
+   3. Text on its own or over a photo ("complete mental wellness", "have everything", "panic arrives"): vertically centred.
+   The top box and the video set their own layout. */
+
+:root {
+  --title-top: clamp(48px, 8svh, 96px);
+  --page-pad: 42px;
+}
+@media (max-width: 1199px) { :root { --page-pad: 33px; } }
+@media (max-width: 767px) { :root { --page-pad: 30px; } }
+
+/* ── 1. Title above content ── */
+#brain-cortex, #archetypes, #premium-content, #sec-listen-lounge, #sec-get-hooked, #reviews {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  padding: var(--title-top) 0 24px !important;
+}
+#brain-cortex > .landing-container, #archetypes > .bx-wrap, #premium-content > .premium__inner,
+#sec-listen-lounge > .ll-sheet, #sec-get-hooked > .gh-container, #reviews > .iw-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 1140px;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+#brain-cortex .brain-cortex__title, #archetypes .fa-heading, #premium-content .premium__title,
+#sec-listen-lounge .ll-heading, #sec-get-hooked .gh-heading, #reviews .iw-heading {
+  flex: 0 0 auto;
+  width: auto !important;
+  max-width: none;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+/* Titles may run a little wider than the content, so they stay on one line on phones. */
+@media (max-width: 767px) {
+  #brain-cortex .brain-cortex__title, #archetypes .fa-heading, #premium-content .premium__title,
+  #sec-listen-lounge .ll-heading, #sec-get-hooked .gh-heading, #reviews .iw-heading,
+  #fullfill-ai .ai-section__title { margin-inline: calc(14px - var(--page-pad)) !important; }
+  #fullfill-ai .ai-section__title { width: auto; }
+}
+/* One gap between a title and its subtitle. Italics are kept for the key word in a title. */
+#sec-listen-lounge .ll-sub, #sec-get-hooked .gh-sub, #sec-habit-feed .hf-text, #fullfill-ai .ai-section__desc, #peace-of-mind .pom-subtitle {
+  margin-block: 14px 0 !important;
+  font-style: normal;
+  text-wrap: balance;
+}
+
+#brain-cortex .brain-cortex__grid { margin: auto 0; padding-top: 48px; }
+#archetypes .fa-grid { margin: auto 0 0; padding-top: 24px; }
+#archetypes .fa-quiz-cta { margin: 0 0 auto; padding-top: 32px; }
+#archetypes .btn-primary { margin: 0; }
+#premium-content .premium__grid { width: 100%; max-width: none; margin: auto 0 !important; padding: 24px 0 0; }
+#premium-content .stat-card { margin-top: 0; }
+#sec-listen-lounge .ll-heading-wrap { flex: 0 0 auto; width: auto; margin: 0 !important; }
+#sec-listen-lounge .ll-stack-outer { flex: 0 0 auto; height: 240px; min-height: 0; margin: auto 0 0 !important; }
+#sec-listen-lounge .ll-pills { width: auto; max-width: none; margin: 28px 0 auto !important; padding: 0 !important; }
+#sec-get-hooked .gh-phones { width: 100%; margin: auto; padding-top: 24px; }
+#reviews .iw-row { margin: auto 0 0; padding-top: 24px; }
+#reviews .iw-controls { margin: 20px 0 auto; }
+
+/* Archetypes: icons line up whether a name takes one line or two. */
+@media (min-width: 768px) { #archetypes .fa-card h3 { display: grid; min-height: 2.4em; place-items: center; } }
+
+/* ── 2. Text beside a picture ── */
+#happiness .happiness__inner, #sec-habit-feed .hf-container, #fullfill-ai .ai-section__layout, #peace-of-mind .pom-inner {
+  width: 100%;
+  padding: 0 var(--page-pad);
+}
+#have-everything .have-everything__content { width: 100%; max-width: 1140px; padding: 0 var(--page-pad); }
+#happiness .happiness__title, #happiness .happiness__timeline, #happiness .btn-primary { margin-left: 0 !important; }
+#happiness .start-today-title { display: block; }
+.have-everything__desc .on-desktop { display: none; }
+
+@media (min-width: 768px) {
+  .have-everything__desc .on-phone { display: none; }
+  .have-everything__desc .on-desktop { display: inline; }
+  #happiness, #sec-habit-feed, #peace-of-mind { align-items: center; padding-block: 24px; }
+  #happiness .happiness__timeline { margin-top: 36px; }
+  #happiness .btn-primary { margin: 32px 0 0; }
+  #happiness .happiness__phone { align-items: center; min-height: 0; }
+  #happiness .happiness__compounds-img { max-height: calc(100svh - var(--site-header-height) - 48px); }
+  /* Peace of mind: larger card, in the middle of its half. */
+  #peace-of-mind .pom-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  #peace-of-mind .pom-card { justify-self: center; }
+  #peace-of-mind .pom-adherence { max-width: 400px; margin-top: 44px; }
+  #peace-of-mind .pom-pill-label, #peace-of-mind .pom-pill-pct, #peace-of-mind .pom-chip { font-size: 13px; }
+}
+@media (min-width: 992px) {
+  #peace-of-mind .pom-card { zoom: 1.4; }
+  #fullfill-ai { padding: 24px 0; }
+  #fullfill-ai .ai-section__content { padding: 0; }
+  #fullfill-ai .ai-section__chat-cta { margin: 32px 0 0 !important; }
+  #fullfill-ai .ai-section__book-img { height: min(620px, calc(100svh - var(--site-header-height) - 48px)); }
+}
+
+/* Phones: these boxes stack, so their titles share the same line. */
+@media (max-width: 767px) {
+  #happiness, #sec-habit-feed, #fullfill-ai, #peace-of-mind {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: var(--title-top) 0 24px;
+  }
+  #happiness { padding-bottom: 0; }
+  #happiness .happiness__inner, #sec-habit-feed .hf-container, #fullfill-ai .ai-section__layout, #peace-of-mind .pom-inner {
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    min-height: 0;
+  }
+  #happiness .happiness__title, #sec-habit-feed .hf-heading, #fullfill-ai .ai-section__title, #peace-of-mind .pom-heading { flex: 0 0 auto; }
+  #happiness .happiness__timeline { margin: 32px 0 0; }
+  #happiness .btn-primary { margin: 28px 0 0; }
+  #happiness .happiness__phone { margin: 32px 0 0; }
+
+  #sec-habit-feed .hf-heading-group { gap: 0; }
+  #sec-habit-feed .hf-phone-area { margin: auto 0; padding-top: 24px; }
+
+  #fullfill-ai .ai-section__title { max-width: none; }
+  #fullfill-ai .ai-section__content { padding: 0; }
+  #fullfill-ai .ai-section__desc { text-align: center; }
+  #fullfill-ai .ai-section__image { margin: auto 0 0; padding-top: 16px; }
+  #fullfill-ai .ai-section__chat-cta { margin: 16px 0 auto !important; }
+
+  #peace-of-mind .pom-content { flex: 0 0 auto; }
+  #peace-of-mind .pom-card { margin: auto; }
+}
+
+/* ── 3. Text only, or text over a photo: vertically centred on every screen ── */
+#have-everything { align-items: center; justify-content: center; }
+#exercise-banner .exercise-banner__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+#exercise-banner .exercise-banner__title, #exercise-banner .exercise-banner__label {
+  max-width: none;
+  margin: 0 !important;
+}
+
+/* ── Colours and details ── */
+#brain-cortex .cortex-card__icon { background: #3E6FE3 !important; }
+#premium-content .stat-card__icon { background: #6990EA !important; }
+#premium-content .premium__title, #premium-content .stat-card__number, #premium-content .stat-card__label {
+  color: var(--brand-navy) !important;
+  -webkit-text-fill-color: var(--brand-navy) !important;
+}
+#reviews .iw-card { font-family: var(--font-urbanist); }
+#peace-of-mind .pom-chip { display: inline-flex; align-items: center; gap: 4px; line-height: 1.4; }
+#peace-of-mind .pom-reminder { text-align: left; }
+
+/* Last box: fills the screen with the footer once the phone's address bar is hidden. */
+@media (max-width: 767px) {
+  .fullpage-sticky-wrapper:has(> #reviews), .fullpage-sticky-wrapper:has(> #reviews) > #reviews {
+    height: calc(100lvh - var(--site-header-height) - var(--footer-height, 110px)) !important;
+  }
+}
+/* Each box overlaps the next by a pixel, so iPhones show no white line between them. */
+.fullpage-sticky-wrapper:has(> #reviews) { margin-top: -1px; z-index: 1; }
+.site-footer { margin-top: -1px; }
+
+/* Large desktop screens: keep the content near its title instead of drifting apart. */
+@media (min-width: 992px) and (min-height: 820px) {
+  #brain-cortex > .landing-container, #archetypes > .bx-wrap, #premium-content > .premium__inner,
+  #sec-listen-lounge > .ll-sheet, #sec-get-hooked > .gh-container { max-height: 660px; }
+}
+
+/* Narrow phones: titles stay on one line. */
+@media (max-width: 379px) {
+  #exercise-banner .exercise-banner__title, #brain-cortex .brain-cortex__title, #have-everything .have-everything__title,
+  #archetypes .fa-heading, #happiness .happiness__title, #premium-content .premium__title, #sec-habit-feed .hf-heading,
+  #fullfill-ai .ai-section__title, #sec-listen-lounge .ll-heading, #sec-get-hooked .gh-heading,
+  #panic-arrives .pa-heading, #peace-of-mind .pom-heading, #reviews .iw-heading { font-size: clamp(22px, 7.1vw, 26px); }
+  #archetypes .fa-card h3 { font-size: 12px; }
+}
+
+/* Short phones: tighter cards, so every box still fits the screen. */
+@media (max-width: 767px) and (max-height: 680px) {
+  :root { --title-top: 28px; }
+  #brain-cortex .brain-cortex__grid { row-gap: 32px; padding-top: 40px; }
+  #brain-cortex .cortex-card { min-height: 0; padding: 26px 8px 12px; }
+  #brain-cortex .cortex-card__body { margin-top: 8px; }
+  #archetypes .fa-grid { gap: 8px; padding-top: 16px; }
+  #archetypes .fa-card { flex-direction: row; gap: 8px; min-height: 52px; padding: 6px 8px; }
+  #archetypes .fa-card h3 { text-align: left; }
+  #archetypes .fa-card__icon { flex: 0 0 24px; }
+  #archetypes .fa-quiz-cta { padding-top: 18px; }
+  #premium-content .premium__grid { padding-top: 16px; }
+  #premium-content .stat-card { padding: 12px 8px; }
+  #premium-content .stat-card__icon { width: 52px; height: 52px; padding: 10px; }
+  #premium-content .stat-card__icon img { width: 32px; height: 32px; }
+  #premium-content .stat-card__number { margin-top: 4px; font-size: 28px; }
+  #fullfill-ai .ai-section__image { flex: 0 1 auto; min-height: 0; }
+  #fullfill-ai .ai-section__book-img { max-height: 38svh; }
+  #sec-listen-lounge .ll-stack-outer { height: 190px; }
+  #sec-listen-lounge .ll-pills { margin-top: 12px !important; }
+  #sec-get-hooked .gh-phones { padding-top: 12px; }
+}
+
+/* Tablets. */
+@media (min-width: 768px) {
+  #happiness .happiness__content { flex: 0 0 auto; }
+  #happiness .happiness__title { white-space: nowrap; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  #fullfill-ai { padding-bottom: 104px; }
+  #fullfill-ai .ai-section__book-img { width: auto; max-width: 100%; height: min(48svh, 560px); }
+}

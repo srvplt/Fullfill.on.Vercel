@@ -1,51 +1,24 @@
 .happiness-compounds-wrapper {
-  display: block;
   position: relative;
 }
 
 .happiness {
-  padding: 40px 0;
   background: var(--color-bg-light) url('/happiness-bg.png') center/cover no-repeat;
-  overflow: visible;
 }
 
 @media (min-width: 768px) {
-  .happiness-compounds-wrapper {
-    height: 140vh;
-  }
 
   .happiness {
-    position: -webkit-sticky !important;
-    position: sticky !important;
-    top: var(--site-header-height);
-    height: calc(100vh - var(--site-header-height)) !important;
-    min-height: unset !important;
     width: 100%;
-  }
-}
-
-@media (max-width: 767px) {
-  .happiness-compounds-wrapper {
-    height: auto !important;
-  }
-
-  .happiness {
-    position: relative !important;
-    top: auto !important;
-    height: auto !important;
-    min-height: auto !important;
   }
 }
 
 .happiness__inner {
   display: flex;
-  align-items: stretch;
   gap: 60px;
-  overflow: visible;
 }
 
 .happiness__content {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -53,13 +26,8 @@
 }
 
 .happiness__title {
-  font-family: var(--font-urbanist);
-  font-weight: 700;
   margin: 0 0 0 10px;
-  font-size: 40px;
-  color: var(--color-brand);
   max-width: 600px;
-  line-height: 1.1;
   text-align: left;
 }
 
@@ -72,32 +40,18 @@
 }
 
 .happiness__timeline li {
-  font-family: var(--font-urbanist);
-  font-size: 20px;
-  font-weight: 300;
-  line-height: 1.2;
   color: var(--color-brand);
   padding: 8px 0;
   margin-bottom: 4px;
 }
 
-.happiness__timeline li strong {
-  color: var(--color-brand);
-  font-weight: 700;
-}
-
-
 .happiness__phone {
   flex: 1;
   display: flex;
   justify-content: flex-end;
-  align-items: flex-end;
-  overflow: visible;
-  min-height: 580px;
 }
 
 .happiness__compounds-img {
-  display: block;
   width: 518px;
   height: 568px;
   max-width: 100%;
@@ -107,52 +61,15 @@
 @media (max-width: 991px) {
   .happiness__inner {
     gap: 40px;
-    align-items: center;
-  }
-
-  .happiness__title {
-    margin-left: 0;
-  }
-
-  .happiness__timeline {
-    margin-left: 0;
-  }
-
-  .happiness__phone {
-    min-height: auto;
-    align-items: center;
   }
 
   .happiness__compounds-img {
     width: 100%;
     height: auto;
-    margin-left: 0;
   }
 }
 
 @media (max-width: 767px) {
-  .happiness {
-    padding: 50px 0;
-    min-height: auto;
-  }
-
-  .happiness__inner {
-    flex-direction: column;
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-
-  .happiness__title {
-    font-size: 36px;
-    text-align: left;
-    margin-left: 0;
-  }
-
-  .happiness__timeline {
-    margin-left: 0;
-    text-align: left;
-    margin-top: 40px;
-  }
 
   .happiness__phone {
     flex: none;
@@ -160,43 +77,9 @@
     justify-content: center;
   }
 
-  .happiness__compounds-img {
-    width: auto;
-    height: 680px;
-    max-width: 100%;
-  }
-
   .happiness__content .btn-primary {
-    display: block;
     text-align: left;
-    margin-left: 0;
-    margin-right: auto;
     width: fit-content;
-  }
-}
-
-@media (max-width: 575px) {
-  .happiness {
-    padding: 40px 0;
-  }
-
-  .happiness__inner {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-
-  .happiness__title {
-    font-size: 30px;
-  }
-
-  .happiness__timeline li {
-    font-size: 16px;
-  }
-
-  .happiness__compounds-img {
-    height: 580px;
-    width: auto;
-    max-width: 100%;
   }
 }
 
@@ -204,12 +87,7 @@
    heading/timeline has more breathing room at the top of the panel. */
 @media (max-width: 767px) {
   .happiness {
-    overflow: hidden !important;
-  }
-
-  .happiness__inner {
-    justify-content: flex-start;
-    padding-top: 18px;
+    overflow: hidden;
   }
 
   .happiness__content {
@@ -218,26 +96,17 @@
   }
 
   .happiness__phone {
-    margin-top: -6px;
     align-items: flex-start;
   }
 
   .happiness__compounds-img {
     transform: translateY(18px);
     max-height: calc(100dvh - 170px);
-    height: auto;
     width: auto;
   }
 }
 
 @media (max-width: 575px) {
-  .happiness__inner {
-    padding-top: 12px;
-  }
-
-  .happiness__phone {
-    margin-top: -4px;
-  }
 
   .happiness__compounds-img {
     transform: translateY(14px);

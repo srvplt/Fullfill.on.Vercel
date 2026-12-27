@@ -33,7 +33,6 @@
 .blog-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(14, 0, 0, 0.48), rgba(17, 18, 38, 0.42));
   z-index: 2;
 }
 
@@ -46,35 +45,25 @@
 }
 
 .blog-hero__title {
-  font-family: var(--font-urbanist);
-  font-size: clamp(40px, 5vw, 64px);
   font-weight: 750;
   margin: 0 0 20px;
-  letter-spacing: -0.5px;
   text-transform: lowercase;
 }
 
 .blog-hero__subtitle {
-  display: block;
   width: calc(100% - 32px);
   max-width: 980px;
   margin: 0 auto;
   font-size: 18px;
   line-height: 1.5;
-  font-weight: 400;
   opacity: 0.95;
   white-space: nowrap;
 }
 
 .blog-list-section {
-  background: transparent;
   position: relative;
   z-index: 10;
   padding: 48px var(--container-padding-desktop) 80px;
-  width: 100%;
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  box-sizing: border-box;
 }
 
 .blog-grid {
@@ -84,26 +73,10 @@
   column-gap: 20px;
   row-gap: 56px;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 .blog-card {
   position: relative;
-}
-
-.blog-card__overlay-label {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  padding: 4px 8px;
-  font-size: 0.85rem;
-  border-radius: 6px;
-  pointer-events: none;
-  font-family: var(--font-urbanist);
 }
 
 /* Article detail-page images remain square; index cards use the rules below. */
@@ -116,16 +89,8 @@
 }
 
 .blog-card {
-  text-decoration: none !important;
+  text-decoration: none;
   color: inherit;
-  cursor: pointer;
-}
-
-.blog-card__image-link {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
 }
 
 .blog-card__image-wrapper {
@@ -134,8 +99,6 @@
   overflow: hidden;
   border-radius: 24px 24px 0 0;
   position: relative;
-  margin: 0;
-  padding: 0;
 }
 
 .blog-card__image {
@@ -143,8 +106,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  margin: 0;
-  padding: 0;
   border-radius: inherit;
   transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -164,40 +125,28 @@
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 0 0 24px 24px;
   box-shadow: 0 12px 30px rgba(55, 53, 132, 0.06);
-  margin: 0;
-  box-sizing: border-box;
 }
 
 .blog-card__meta {
   margin: 0 auto 10px;
-  display: block;
-  text-align: center;
 }
 
 .blog-card__date {
-  font-size: 14px;
   color: #9a9a9a;
-  font-weight: 400;
   letter-spacing: 0.02em;
 }
 
 .blog-card__title {
-  font-size: 24px;
   font-weight: 600;
   margin: 0 0 12px 0;
-  line-height: 1.25;
 }
 
 .blog-card__title {
-  color: var(--color-brand);
   transition: color 0.2s ease;
 }
 
 .blog-card__excerpt {
-  font-size: 1rem;
   color: #444444;
-  line-height: 1.6;
-  font-weight: 400;
   margin: 0;
 }
 
@@ -231,7 +180,6 @@
   }
 
   .blog-list-section {
-    padding-top: 48px;
     padding-bottom: 40px;
   }
 
@@ -257,12 +205,7 @@
     padding: 48px 20px 52px;
   }
 
-  .blog-hero__title {
-    font-size: 36px;
-  }
-
   .blog-hero__subtitle {
-    font-size: 16px;
     line-height: 1.4;
     font-weight: 300;
   }
@@ -276,53 +219,34 @@
   }
 
   .blog-card__title {
-    font-size: 22px;
     margin-bottom: 10px;
   }
 
   .blog-card__excerpt {
-    font-size: 16px;
     padding: 20px;
   }
 }
 
 /* Blog index follows the landing page's type scale and primary brand color. */
 .blog-page .blog-hero__title {
-  font-family: var(--font-urbanist);
   font-size: var(--type-hero);
   line-height: 1.15;
-  letter-spacing: 0;
   background: none !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
-  -webkit-text-fill-color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
   color: #ffffff !important;
 }
-.blog-page .blog-hero__subtitle {
-  color: #ffffff;
-}
 .blog-page .blog-card__excerpt {
-  font-family: var(--font-urbanist);
   font-size: var(--type-body);
   line-height: 1.5;
 }
-.blog-page .blog-card__title {
-  font-family: var(--font-urbanist);
-  font-size: var(--type-card);
-  line-height: 1.2;
-  color: var(--color-brand);
-}
 .blog-page .blog-card__date { font-size: var(--type-small); }
 @media (max-width: 767px) {
-  .blog-page .blog-hero__title { font-size: var(--type-section); }
   .blog-page .blog-hero__subtitle,
   .blog-page .blog-card__excerpt { font-size: var(--type-body); }
   .blog-page .blog-card__title { font-size: var(--type-card); }
 }
-@media (max-width: 575px) {
-  .blog-page .blog-hero__title { font-size: var(--type-section); }
-}
-
 
 /* Cool the blog photography with Fullfill's blue-purple brand treatment. */
 .blog-hero__overlay {

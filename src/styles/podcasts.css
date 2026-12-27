@@ -1,11 +1,4 @@
 .ll-section {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  min-height: 90vh;
-  display: flex;
-  align-items: flex-start;
-  padding: calc(var(--site-header-height) + 8vh) 0 60px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -14,10 +7,6 @@
 .ll-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg,
-    rgba(15, 8, 40, 0.87) 0%,
-    rgba(30, 20, 80, 0.82) 45%,
-    rgba(20, 30, 90, 0.88) 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -38,13 +27,6 @@
 .ll-sheet {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 .ll-animate {
@@ -62,39 +44,22 @@
 .ll-in .ll-pills.ll-animate        { transition-delay: 0.7s; }
 
 .ll-heading-wrap {
-  margin-bottom: 42px;
   text-align: center;
 }
 
 .ll-heading {
-  font-family: var(--font-urbanist);
-  font-size: 40px;
-  font-weight: 700;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-  margin: 0 0 16px 0;
-  text-align: center;
-  display: block;
 }
 
 .ll-grad {
-  background: linear-gradient(90deg, #ae68f7 0%, #6a77ff 55%, #a9c9ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
   display: inline-block;
 }
 
 .ll-sub {
-  font-family: var(--font-urbanist);
   max-width: 520px;
   margin: 16px auto 0;
-  font-style: italic;
-  font-weight: 400;
   opacity: 0.8;
-  text-align: center;
-  line-height: 1.5;
   color: #fff;
-  font-size: 16px;
 }
 
 .ll-stack-outer {
@@ -102,7 +67,6 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  min-height: 240px;
 }
 
 .ll-stack {
@@ -122,7 +86,6 @@
   border-radius: 22px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 22px 22px 18px;
-  box-sizing: border-box;
   transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.4s ease;
 }
 
@@ -144,7 +107,6 @@
   inset: 0;
   border-radius: 22px;
   backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   z-index: 0;
   pointer-events: none;
 }
@@ -201,7 +163,6 @@
 }
 
 .ll-title {
-  font-size: 16px;
   font-weight: 700;
   color: #fff;
   line-height: 1.2;
@@ -244,7 +205,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: 48px;
 }
 
 .ll-tag-pill {
@@ -258,91 +218,37 @@
   font-family: var(--font-urbanist);
 }
 
-@media (max-width: 991px) {
-  .ll-section {
-    padding: 80px 0;
-  }
-
-  .ll-heading {
-    font-size: 36px;
-  }
-
-  .ll-heading-wrap {
-    margin-bottom: 48px;
-  }
-}
-
 @media (max-width: 768px) {
-  .ll-section {
-    padding: 70px 0;
-    min-height: auto;
-  }
-
-  .ll-heading {
-    font-size: 32px;
-    text-align: center !important;
-    width: 100% !important;
-  }
 
   .ll-sub {
-    font-size: 15px !important;
-    font-weight: 400 !important;
-    line-height: 1.55 !important;
-    opacity: 0.75 !important;
+    opacity: 0.75;
   }
 
   .ll-stack-outer {
-    height: 220px;
-    min-height: 220px;
     align-items: center;
   }
 
   .ll-stack {
     position: absolute;
-    width: 100%;
     height: 220px;
-    align-items: center;
-    justify-content: center;
   }
 
   .ll-pc {
-    position: absolute;
     width: min(82vw, 300px);
-    height: 160px;
-    margin: 0 !important;
   }
 
-  .ll-pc-1 { transform: rotate(-4deg) translateY(16px) scale(0.94); z-index: 1; }
-  .ll-pc-2 { transform: rotate(0deg) scale(1.0); z-index: 3; }
-  .ll-pc-3 { transform: rotate(4deg) translateY(16px) scale(0.94); z-index: 2; }
+  .ll-pc-1 { transform: rotate(-4deg) translateY(16px) scale(0.94); }
+  .ll-pc-2 { transform: rotate(0deg) scale(1.0); }
+  .ll-pc-3 { transform: rotate(4deg) translateY(16px) scale(0.94); }
 
   .ll-pc.ll-active {
     transform: rotate(0deg) translateY(-12px) scale(1.04) !important;
     z-index: 10 !important;
     box-shadow: 0 24px 64px rgba(106, 119, 255, 0.65) !important;
   }
-
-  .ll-pills {
-    margin-top: 36px;
-  }
 }
 
 @media (max-width: 575px) {
-  .ll-section {
-    padding: 56px 0;
-  }
-
-  .ll-heading {
-    font-size: 28px;
-  }
-
-  .ll-sub {
-    font-size: 14px !important;
-  }
-
-  .ll-heading-wrap {
-    margin-bottom: 40px;
-  }
 
   .ll-tag-pill {
     font-size: 11px;
@@ -351,42 +257,7 @@
 }
 
 @media (max-width: 767px) {
-  .ll-sheet {
-    height: 100%;
-    justify-content: flex-start;
-  }
-  .ll-heading-wrap {
-    width: 100%;
-    margin-bottom: 24px;
-    flex: 0 0 auto;
-  }
-  .ll-stack-outer {
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto;
-  }
   .ll-pills {
-    width: 100%;
-    max-width: 440px;
-    justify-content: center;
     align-self: center;
-    margin: 24px auto 0;
   }
-}
-
-
-/* Bring the subtitle closer to the card stack and give the topic pills breathing room below. */
-@media (max-width: 767px) {
-  .ll-heading-wrap { margin-bottom: 8px !important; }
-  .ll-pills { margin-top: 12px !important; padding-bottom: 30px !important; }
-}
-
-
-/* Keep “hand-picked…” visually attached to the card stack on mobile. */
-@media (max-width: 767px) {
-  .ll-heading-wrap { margin-bottom: 4px !important; }
-  .ll-heading { margin-bottom: 8px !important; }
-  .ll-sub { margin-top: 8px !important; margin-bottom: 0 !important; }
-  .ll-stack-outer { margin-top: 0 !important; }
 }

@@ -18,19 +18,19 @@ import img12 from '../assets/images/banner/unsplash-1545389336.jpg';
 import img13 from '../assets/images/banner/unsplash-1590602847861.jpg';
 
 const opts = await Promise.all([
-  getImage({ src: img12, format: 'webp', width: 1400 }),
-  getImage({ src: img13, format: 'webp', width: 1400 }),
-  getImage({ src: img11, format: 'webp', width: 1400 }),
-  getImage({ src: img08, format: 'webp', width: 1400 }),
-  getImage({ src: img03, format: 'webp', width: 1400 }),
-  getImage({ src: img10, format: 'webp', width: 1400 }),
-  getImage({ src: img02, format: 'webp', width: 1400 }),
-  getImage({ src: img04, format: 'webp', width: 1400 }),
-  getImage({ src: img07, format: 'webp', width: 1400 }),
-  getImage({ src: img05, format: 'webp', width: 1400 }),
-  getImage({ src: img06, format: 'webp', width: 1400 }),
-  getImage({ src: img09, format: 'webp', width: 1400 }),
-  getImage({ src: img01, format: 'webp', width: 1400 }),
+  getImage({ src: img12, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img13, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img11, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img08, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img03, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img10, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img02, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img04, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img07, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img05, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img06, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img09, format: 'webp', width: 1400, quality: 65 }),
+  getImage({ src: img01, format: 'webp', width: 1400, quality: 65 }),
 ]);
 
 const slides = [
@@ -52,7 +52,7 @@ const slides = [
 
 <div class="exercise-banner-wrapper">
 <section class="exercise-banner" id="exercise-banner">
-  <img id="banner-bg-bottom" src={slides[0].image} alt="Exercise banner" class="exercise-banner__bg exercise-banner__bg--bottom" width="1400" height="500" loading="eager" decoding="async" fetchpriority="high" />
+  <img id="banner-bg-bottom" src={slides[0].image} alt="Exercise banner" class="exercise-banner__bg exercise-banner__bg--bottom" width="1400" height="500" loading="lazy" decoding="async" />
   <div class="exercise-banner__overlay"></div>
   <div class="exercise-banner__content">
     <h2 class="exercise-banner__title" id="banner-title">complete mental wellness</h2>
@@ -64,13 +64,12 @@ const slides = [
     const bottom = document.getElementById('banner-bg-bottom');
     const label  = document.getElementById('banner-label');
 
-    // ── Preload ALL images up front so every transition is instant ──
-    slides.forEach((s) => {
-      const pre = new Image();
-      pre.src = s.image;
-    });
+    // Each picture is fetched one step ahead, and only while the box is near the screen.
+    const fetchPicture = (i) => { const pre = new Image(); pre.src = slides[i % slides.length].image; return pre; };
+    let upcoming = null;
 
     function showNext() {
+      if (!upcoming || !upcoming.complete) return;
       const next = (current + 1) % slides.length;
       const slide = slides[next];
 
@@ -78,10 +77,17 @@ const slides = [
       bottom.src = slide.image;
       label.textContent = slide.label;
       current = next;
+      upcoming = fetchPicture(current + 1);
     }
 
     // 2 s per slide — faster cycling
-    setInterval(showNext, 2000);
+    let timer;
+    new IntersectionObserver((entries) => {
+      clearInterval(timer);
+      if (!entries[0].isIntersecting) return;
+      upcoming = upcoming || fetchPicture(current + 1);
+      timer = setInterval(showNext, 2000);
+    }, { rootMargin: '50% 0px' }).observe(document.getElementById('exercise-banner'));
   </script>
 </section>
 </div>

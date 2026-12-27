@@ -1,9 +1,13 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import "../styles/fonts.css";
 import "../styles/global.css";
 import "../styles/brand.css";
+import "../styles/home-layout.css";
 
+import urbanistFont from "../assets/fonts/urbanist-latin-wght-normal.woff2?url";
+import playfairFont from "../assets/fonts/playfair-display-latin-700-italic.woff2?url";
 import appleTouchIcon from "../assets/images/apple-touch-icon.png";
 import favicon96 from "../assets/images/favicon-96x96.png";
 import faviconIco from "../assets/images/favicon.ico";
@@ -53,12 +57,8 @@ const absoluteOgImage = ogImage.startsWith('http://') || ogImage.startsWith('htt
     <meta name="color-scheme" content="light" />
 
     <!-- Brand typography: Poppins body, Urbanist headings, Playfair Display accents. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?display=swap&family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@300;400;500;600;700&family=Urbanist:wght@300;400;500;600;700;800"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={urbanistFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={playfairFont} as="font" type="font/woff2" crossorigin />
 
     <meta name="generator" content={Astro.generator} />
 

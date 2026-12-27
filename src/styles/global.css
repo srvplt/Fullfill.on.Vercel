@@ -87,9 +87,8 @@
 }
 
 html {
-  margin: 0;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
   overflow-x: clip;
 }
@@ -111,14 +110,13 @@ html {
 
 body {
   margin: 0;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
   display: flex;
   flex-direction: column;
   font-family: var(--font-poppins);
   color: var(--color-text-dark);
-  background: var(--color-bg-light);
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
   overflow-x: clip;
 }
@@ -126,8 +124,8 @@ body {
 main {
   padding-top: var(--site-header-height);
   flex: 1;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
 }
 
@@ -142,11 +140,6 @@ h6 {
   font-weight: 500;
   line-height: 1.2;
   margin-top: 0;
-  margin-bottom: 0.5rem;
-}
-
-h1 {
-  font-size: 2.25rem;
 }
 
 h2 {
@@ -207,13 +200,6 @@ h6 {
   }
 }
 
-@media (max-width: 767px) {
-  .landing-container {
-    padding-left: var(--container-padding-mobile);
-    padding-right: var(--container-padding-mobile);
-  }
-}
-
 @media (max-width: 575px) {
 
   .site-container,
@@ -243,19 +229,13 @@ h6 {
 }
 
 .btn-primary {
-  display: inline-block;
   padding: var(--btn-padding);
-  background-color: var(--btn-bg);
-  color: var(--btn-color);
-  font-family: var(--font-open-sans);
   font-size: var(--btn-font-size);
   font-weight: var(--btn-font-weight);
   letter-spacing: var(--btn-letter-spacing);
   text-transform: uppercase;
   text-decoration: none;
   border-radius: var(--btn-radius);
-  border: none;
-  cursor: pointer;
   margin-top: 25px;
   margin-bottom: 50px;
   transition: background-color 0.25s, transform 0.2s;
@@ -264,33 +244,6 @@ h6 {
 .btn-primary:hover {
   background-color: var(--btn-bg-hover);
   color: var(--btn-color);
-}
-
-.btn-brand {
-  background: var(--color-brand);
-}
-
-.btn-brand:hover {
-  background-color: black;
-}
-
-.btn-coral {
-  background: var(--color-brand);
-}
-
-.btn-coral:hover {
-  background: #000000;
-}
-
-.btn-outline {
-  background: transparent;
-  border: 2px solid var(--color-brand);
-  color: var(--color-brand);
-}
-
-.btn-outline:hover {
-  background: var(--color-brand);
-  color: #fff;
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -311,17 +264,14 @@ h6 {
   .na-section,
   .ls-section,
   .pom-section {
-    height: 100vh !important;
-    max-height: 100vh !important;
-    min-height: unset !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
   }
 
   /* Hero: subtract header height (80px sticky nav) */
   .hero {
-    height: calc(100vh - var(--site-header-height)) !important;
-    max-height: calc(100vh - var(--site-header-height)) !important;
+    height: calc(100vh - var(--site-header-height));
+    max-height: calc(100vh - var(--site-header-height));
   }
 
   /* Sections that need flex centering added (don't have it in their own CSS) */
@@ -329,16 +279,14 @@ h6 {
   .gh-section,
   .na-section,
   .pom-section {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    display: flex;
+    justify-content: center;
   }
 
   .ls-section {
     display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-end !important;
-    align-items: center !important;
+    flex-direction: column;
+    align-items: center;
   }
 }
 
@@ -373,18 +321,14 @@ h6 {
   .brain-cortex-wrapper,
   .happiness-compounds-wrapper {
     position: relative;
-    display: block;
-    margin: 0;
-    padding: 0;
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 100%;
+    max-width: 100%;
   }
 
   .ls-section {
     display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-end !important;
-    align-items: center !important;
+    flex-direction: column;
+    align-items: center;
   }
 }
 
@@ -405,7 +349,6 @@ h6 {
   }
 }
 
-
 /* ── Full-screen sticky landing panels ────────────────────────────────
    Every major section after the hero is a full-screen sticky panel.
    The wrapper provides the dwell/overlap time; the section tracks the
@@ -413,21 +356,16 @@ h6 {
 */
 .fullpage-sticky-wrapper {
   position: relative;
-  display: block;
   width: 100%;
   height: 140svh;
-  margin: 0;
-  padding: 0;
 }
 
 .fullpage-sticky-wrapper > section {
-  position: -webkit-sticky !important;
   position: sticky !important;
   top: var(--site-header-height) !important;
   width: 100% !important;
   height: calc(100svh - var(--site-header-height)) !important;
   min-height: 0 !important;
-  max-height: none !important;
   box-sizing: border-box !important;
 }
 
@@ -450,14 +388,12 @@ h6 {
 .happiness,
 .na-section,
 .pom-section {
-  height: calc(100svh - var(--site-header-height)) !important;
+  height: calc(100svh - var(--site-header-height));
   min-height: 0 !important;
-  max-height: none !important;
 }
 
 @media (max-width: 1199px) {
   .fullpage-sticky-wrapper > section {
-    top: var(--site-header-height) !important;
     height: calc(100svh - var(--site-header-height)) !important;
   }
 
@@ -480,24 +416,6 @@ h6 {
   .happiness,
   .na-section,
   .pom-section {
-    top: var(--site-header-height) !important;
-    height: calc(100svh - var(--site-header-height)) !important;
-  }
-}
-
-@media (max-width: 575px) {
-  .fullpage-sticky-wrapper > section {
-    top: var(--site-header-height) !important;
-    height: calc(100svh - var(--site-header-height)) !important;
-  }
-
-  .exercise-banner,
-  .brain-cortex,
-  .have-everything,
-  .happiness,
-  .na-section,
-  .pom-section {
-    top: var(--site-header-height) !important;
     height: calc(100svh - var(--site-header-height)) !important;
   }
 }
@@ -507,7 +425,6 @@ h6 {
   overflow: hidden;
 }
 
-
 /* Existing section wrappers use the same sticky panel contract. */
 .exercise-banner,
 .brain-cortex,
@@ -515,9 +432,8 @@ h6 {
 .happiness,
 .na-section,
 .pom-section {
-  position: -webkit-sticky !important;
-  position: sticky !important;
-  top: var(--site-header-height) !important;
+  position: sticky;
+  top: var(--site-header-height);
 }
 
 @media (max-width: 1199px) {
@@ -527,69 +443,8 @@ h6 {
   .happiness,
   .na-section,
   .pom-section {
-    position: -webkit-sticky !important;
     position: sticky !important;
     top: var(--site-header-height) !important;
-  }
-}
-
-@media (max-width: 575px) {
-  .exercise-banner,
-  .brain-cortex,
-  .have-everything,
-  .happiness,
-  .na-section,
-  .pom-section {
-    top: var(--site-header-height) !important;
-  }
-}
-
-
-/* ── Mobile sticky refinements ─────────────────────────────────────── */
-@media (max-width: 767px) {
-  /* Give each sticky panel a little more scroll dwell so it catches reliably. */
-  .fullpage-sticky-wrapper {
-    height: 205svh !important;
-  }
-
-  .exercise-banner-wrapper {
-    height: 215svh !important;
-  }
-
-  .exercise-banner-wrapper,
-  .brain-cortex-wrapper,
-  .he-sticky-wrapper,
-  .happiness-compounds-wrapper,
-  .na-sticky-wrapper,
-  .section-sticky-wrapper {
-    height: 180svh !important;
-  }
-
-  .exercise-banner-wrapper {
-    height: 195svh !important;
-  }
-}
-
-/* Final panel: leave room for the footer while preserving the sticky hand-off. */
-@media (max-width: 767px) {
-  .pom-section {
-    height: calc(100svh - var(--site-header-height) - var(--footer-height, 0px)) !important;
-    min-height: 0 !important;
-    max-height: none !important;
-  }
-
-  .section-sticky-wrapper:has(.pom-section) {
-    height: calc(100svh - var(--footer-height, 0px)) !important;
-  }
-}
-
-@media (max-width: 575px) {
-  .pom-section {
-    height: calc(100dvh - 52px - var(--footer-height, 0px)) !important;
-  }
-
-  .section-sticky-wrapper:has(.pom-section) {
-    height: calc(100svh - var(--footer-height, 0px)) !important;
   }
 }
 
@@ -608,16 +463,7 @@ h6 {
   .pom-section {
     height: calc(100lvh - var(--site-header-height)) !important;
   }
-
-  .pom-section {
-    height: calc(100lvh - var(--site-header-height) - var(--footer-height, 0px)) !important;
-  }
-
-  .section-sticky-wrapper:has(.pom-section) {
-    height: calc(100lvh - var(--footer-height, 0px)) !important;
-  }
 }
-
 
 /* ── Unified landing-page typography ───────────────────────────────
    Section colours remain intentionally section-specific. */
@@ -634,14 +480,11 @@ h6 {
 .na-heading,
 .ls-heading,
 .pom-heading {
-  font-family: var(--font-urbanist) !important;
-  font-size: 40px !important;
-  font-weight: 700 !important;
-  line-height: 1.15 !important;
-  letter-spacing: 0 !important;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-.hero__subtext,
 .have-everything__desc,
 .happiness__timeline li,
 .cortex-card__desc,
@@ -651,13 +494,11 @@ h6 {
 .ll-sub,
 .gh-sub,
 .na-card-body,
-.ls-sub,
 .pom-subtitle {
-  font-family: var(--font-urbanist) !important;
+  font-family: var(--font-urbanist);
   font-size: 18px !important;
-  font-weight: 400 !important;
+  font-weight: 400;
   line-height: 1.5 !important;
-  letter-spacing: 0 !important;
 }
 
 @media (max-width: 767px) {
@@ -674,10 +515,9 @@ h6 {
   .na-heading,
   .ls-heading,
   .pom-heading {
-    font-size: 32px !important;
+    font-size: 32px;
   }
 
-  .hero__subtext,
   .have-everything__desc,
   .happiness__timeline li,
   .cortex-card__desc,
@@ -687,7 +527,6 @@ h6 {
   .ll-sub,
   .gh-sub,
   .na-card-body,
-  .ls-sub,
   .pom-subtitle {
     font-size: 16px !important;
   }
@@ -707,36 +546,24 @@ h6 {
   .na-heading,
   .ls-heading,
   .pom-heading {
-    font-size: 28px !important;
+    font-size: 28px;
   }
 }
 
-
 /* Shared full-screen sticky panels for secondary pages. Top and bottom sections stay natural-flow. */
 .page-sticky-wrapper {
-  position: relative;
-  display: block;
   width: 100%;
   height: 140svh;
-  margin: 0;
-  padding: 0;
 }
 .page-sticky-wrapper > section {
-  position: -webkit-sticky !important;
   position: sticky !important;
   top: var(--site-header-height) !important;
-  height: calc(100svh - var(--site-header-height)) !important;
+  height: calc(100svh - var(--site-header-height));
   min-height: 0 !important;
   box-sizing: border-box !important;
-  overflow-x: hidden;
-  overflow-y: auto;
   scrollbar-width: none;
 }
 .page-sticky-wrapper > section::-webkit-scrollbar { display: none; }
-@media (max-width: 767px) {
-  .page-sticky-wrapper { height: 240svh !important; }
-  .page-sticky-wrapper > section { height: calc(100lvh - var(--site-header-height)) !important; }
-}
 
 /* Consistent mobile heading placement across the landing-page panels.
    4C Cortex is the reference: a clean, centered heading with no inherited
@@ -754,13 +581,10 @@ h6 {
   .na-heading,
   .ls-heading,
   .pom-heading {
-    display: block;
     width: 100%;
     max-width: 100%;
     margin: 0 auto !important;
-    padding: 0 !important;
-    text-align: center !important;
-    box-sizing: border-box;
+    text-align: center;
   }
 
   /* Increase the scroll distance before a panel is released, so a normal
@@ -780,80 +604,10 @@ h6 {
   }
 }
 
-
-/* The final panel gets only a short sticky runway equal to the footer
-   height. This keeps it sticky, while the footer follows directly after it. */
-@media (max-width: 767px) {
-  .section-sticky-wrapper:has(.pom-section) {
-    height: calc(100lvh - var(--site-header-height) + var(--footer-height, 0px)) !important;
-  }
-
-  .section-sticky-wrapper:has(.pom-section) > .pom-section {
-    height: calc(100lvh - var(--site-header-height)) !important;
-  }
-}
-
 /* ── Mobile layout correction: align section headings to the 4C Cortex top edge ──
    Use a shared 36px top inset for the content groups. Preserve each section's
    intentional horizontal alignment and its existing artwork/layout. */
 @media (max-width: 767px) {
-  .have-everything {
-    align-items: flex-start !important;
-    padding-top: 0 !important;
-  }
-  .have-everything__content {
-    margin-top: 36px !important;
-  }
-
-  .happiness {
-    padding-top: 0 !important;
-  }
-  .happiness__inner {
-    padding-top: 36px !important;
-  }
-
-  .premium {
-    justify-content: flex-start !important;
-    padding-top: 0 !important;
-  }
-  .premium__inner {
-    padding-top: 36px !important;
-  }
-
-  .fun-section {
-    align-items: flex-start !important;
-    padding-top: 0 !important;
-  }
-  .hf-container {
-    padding-top: 36px !important;
-  }
-  .hf-heading {
-    margin-top: 0 !important;
-  }
-
-  .ai-section {
-    padding-top: 0 !important;
-    padding-bottom: 24px !important;
-    align-items: flex-start !important;
-  }
-  .ai-section__layout {
-    align-items: flex-start !important;
-    padding-top: 36px !important;
-  }
-  .ai-section__content {
-    padding-top: 0 !important;
-  }
-
-  .ll-section {
-    padding-top: 0 !important;
-  }
-  .ll-sheet {
-    padding-top: 36px !important;
-  }
-
-  .gh-section {
-    padding-top: 36px !important;
-  }
 
   .na-section {
     align-items: flex-start !important;
@@ -868,167 +622,54 @@ h6 {
   .ls-heading {
     margin-top: 0 !important;
   }
-  .ls-container {
-    justify-content: flex-start !important;
-    padding-top: 36px !important;
-  }
 
   /* Peace of Mind is intentionally shorter than a full-screen panel so the
      footer is visible immediately below it on the same mobile screen. */
-  .pom-section {
-    height: calc(100lvh - var(--site-header-height) - var(--footer-height, 120px)) !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    padding: 24px 0 14px !important;
-    align-items: flex-start !important;
-  }
-  .section-sticky-wrapper:has(.pom-section) {
-    height: calc(100lvh - var(--site-header-height) - var(--footer-height, 120px)) !important;
-  }
-  .section-sticky-wrapper:has(.pom-section) > .pom-section {
-    height: calc(100lvh - var(--site-header-height) - var(--footer-height, 120px)) !important;
-  }
-  .pom-inner {
-    gap: 14px !important;
-    padding: 0 18px !important;
-    align-items: center !important;
-  }
-  .pom-content {
-    width: 100%;
-    flex: 0 0 auto !important;
-  }
-  .pom-heading {
-    margin: 0 auto 8px !important;
-  }
   .pom-subtitle {
     line-height: 1.3 !important;
   }
   .pom-adherence {
-    margin-top: 16px !important;
-    margin-bottom: 14px !important;
+    margin-bottom: 14px;
   }
   .pom-card {
-    padding: 16px !important;
-    max-width: 280px !important;
+    padding: 16px;
+    max-width: 280px;
   }
 }
 
 @media (max-width: 575px) {
-  .pom-section {
-    height: calc(100lvh - var(--site-header-height) - var(--footer-height, 120px)) !important;
-    padding: 18px 0 10px !important;
-  }
-  .section-sticky-wrapper:has(.pom-section) {
-    height: calc(100lvh - var(--site-header-height) - var(--footer-height, 120px)) !important;
-  }
-  .section-sticky-wrapper:has(.pom-section) > .pom-section {
-    height: calc(100lvh - var(--site-header-height) - var(--footer-height, 120px)) !important;
-  }
-  .pom-inner {
-    gap: 10px !important;
-  }
   .pom-adherence {
-    margin-top: 12px !important;
-    margin-bottom: 10px !important;
+    margin-bottom: 10px;
   }
   .pom-card {
-    padding: 13px !important;
+    padding: 13px;
   }
 }
-
-
 
 /* ── Landing page alignment refinements ───────────────────────────── */
-.exercise-banner__content {
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
-}
 .exercise-banner__title {
-  position: absolute !important;
-  top: 36px !important;
-  left: 20px !important;
-  right: 20px !important;
-  width: auto !important;
-  max-width: 900px !important;
-  margin: 0 auto !important;
-  padding: 0 8px !important;
-  text-align: center !important;
-}
-@media (max-width: 575px) {
-  .exercise-banner__title {
-    top: 28px !important;
-    left: 16px !important;
-    right: 16px !important;
-    padding: 0 4px !important;
-  }
+  width: auto;
 }
 
 @media (max-width: 767px) {
   /* Have Everything: keep the message vertically centred while right aligned. */
-  .have-everything {
-    align-items: center !important;
-  }
-  .have-everything__content {
-    margin-top: 0 !important;
-    align-items: flex-end !important;
-    text-align: right !important;
-  }
   .have-everything__title,
   .have-everything__desc {
-    text-align: right !important;
+    text-align: right;
   }
 
   /* Fullfill Is Fun: consistent breathing room between copy, phone and CTA. */
-  .hf-container {
-    padding-top: 24px !important;
-    gap: 24px !important;
-  }
   .hf-heading-group {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
     width: 100%;
   }
   .hf-heading {
     margin: 0 !important;
-    padding: 0 !important;
   }
   .hf-text {
-    margin: 0 auto !important;
-    line-height: 1.5 !important;
-  }
-  .hf-phone-frame {
-    width: min(52vw, 210px) !important;
-    height: min(104vw, 420px) !important;
-  }
-  .hf-btn-mobile-wrap {
-    margin-top: 0 !important;
-  }
-
-  /* Curated Podcasts: leave the title where it is; centre the remaining content. */
-  .ll-sheet {
-    height: 100% !important;
-    justify-content: flex-start !important;
-  }
-  .ll-heading-wrap {
-    width: 100% !important;
-    margin-bottom: 24px !important;
-    flex: 0 0 auto !important;
-  }
-  .ll-stack-outer {
-    width: 100% !important;
-    justify-content: center !important;
-    align-items: center !important;
-    margin: 0 auto !important;
-  }
-  .ll-pills {
-    width: 100% !important;
-    max-width: 440px !important;
-    justify-content: center !important;
-    align-self: center !important;
-    margin: 24px auto 0 !important;
+    margin: 0 auto;
   }
 
   /* Never Alone: cards occupy the space below the heading and use lighter glass. */
@@ -1062,19 +703,7 @@ h6 {
     background: linear-gradient(160deg, rgba(42, 34, 142, 0.40), rgba(71, 21, 163, 0.40)) !important;
     border-color: rgba(255, 255, 255, 0.34) !important;
   }
-
-  /* Comparison panel replaces the old launch offer. */
-  .ls-section {
-    justify-content: flex-start !important;
-    padding: 0 !important;
-  }
-  .ls-container {
-    justify-content: flex-start !important;
-    padding: 36px 16px 24px !important;
-    gap: 20px !important;
-  }
 }
-
 
 /* ── Landing/contribute refinement pass ─────────────────────────────── */
 @media (min-width: 768px) {
@@ -1087,128 +716,51 @@ h6 {
 
 /* Rotating image panel: title sits around the 2/3 point; the changing italic
    label stays centred on the same horizontal axis beneath it. */
-.exercise-banner__content {
-  display: block !important;
-}
 .exercise-banner__title {
-  top: 63% !important;
-  left: 20px !important;
-  right: 20px !important;
-  transform: translateY(-50%) !important;
-  text-align: center !important;
+  left: 20px;
+  right: 20px;
 }
 .exercise-banner__label {
-  top: 76% !important;
-  left: 16px !important;
-  right: 16px !important;
-  max-width: none !important;
-  width: auto !important;
-  transform: translateY(-50%) !important;
-  text-align: center !important;
+  left: 16px;
+  right: 16px;
 }
 @media (max-width: 575px) {
   .exercise-banner__title {
-    top: 63% !important;
-    left: 16px !important;
-    right: 16px !important;
+    left: 16px;
+    right: 16px;
   }
   .exercise-banner__label {
-    top: 76% !important;
-    font-size: 34px !important;
+    font-size: 34px;
   }
 }
 
 /* 4C model: local mobile geometry prevents global heading/panel rules from
    pushing the cards too far down and gives the lower row more separation. */
 @media (max-width: 767px) {
-  .brain-cortex {
-    padding-top: 22px !important;
-    padding-bottom: 28px !important;
-  }
-  .brain-cortex__title {
-    margin-bottom: 0 !important;
-  }
   .brain-cortex__grid {
-    margin-top: 48px !important;
-    row-gap: 38px !important;
-  }
-}
-@media (max-width: 575px) {
-  .brain-cortex {
-    padding-top: 20px !important;
-  }
-  .brain-cortex__grid {
-    margin-top: 42px !important;
-    row-gap: 38px !important;
-  }
-}
-
-/* Have Everything: generous, consistent vertical rhythm between title, copy
-   and CTA; copy stays right-aligned. */
-.have-everything__content {
-  gap: 0 !important;
-}
-.have-everything__desc {
-  margin-top: 28px !important;
-}
-.have-everything__content .btn-primary {
-  margin-top: 34px !important;
-}
-@media (max-width: 767px) {
-  .have-everything__desc {
-    margin-top: 24px !important;
-  }
-  .have-everything__content .btn-primary {
-    margin-top: 30px !important;
-  }
-}
-
-/* Curated Podcasts: the title stays at the top; everything beneath it is
-   grouped and centred within the available mobile panel. */
-@media (max-width: 767px) {
-  .ll-section {
-    align-items: stretch !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-  .ll-sheet {
-    min-height: 100% !important;
-    height: 100% !important;
-    justify-content: center !important;
-    padding-top: 28px !important;
-    padding-bottom: 22px !important;
-  }
-  .ll-heading-wrap {
-    margin-bottom: 32px !important;
-  }
-  .ll-stack-outer {
-    flex: 0 0 auto !important;
-    margin-top: 0 !important;
-  }
-  .ll-pills {
-    margin-top: 28px !important;
+    row-gap: 38px;
   }
 }
 
 /* Get Hooked: shrink the four screenshots on mobile without changing desktop. */
 @media (max-width: 767px) {
   .gh-phones {
-    max-width: 320px !important;
-    gap: 14px !important;
+    max-width: 320px;
+    gap: 14px;
   }
   .gh-phone-img {
-    width: 88% !important;
-    max-height: calc(44dvh - 120px) !important;
-    margin: 0 auto !important;
+    width: 88%;
+    max-height: calc(44dvh - 120px);
+    margin: 0 auto;
   }
 }
 @media (max-width: 575px) {
   .gh-phones {
-    max-width: 290px !important;
-    gap: 10px !important;
+    max-width: 290px;
+    gap: 10px;
   }
   .gh-phone-img {
-    width: 86% !important;
+    width: 86%;
     max-height: calc(42dvh - 105px) !important;
   }
 }
@@ -1228,269 +780,29 @@ h6 {
    with a compact scrollable competitor rail on phones. CSS circles avoid
    iOS font-glyph sizing differences between filled and outline dots. */
 .ls-section {
-  justify-content: center !important;
+  justify-content: center;
 }
-.ls-container {
-  justify-content: center !important;
-}
-.ls-table-scroll {
-  max-height: min(72vh, 680px);
-  overflow: auto !important;
-  overscroll-behavior: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.ls-comparison {
-  min-width: 760px !important;
-}
-.ls-comparison thead th:first-child,
-.ls-comparison tbody th {
-  position: sticky;
-  left: 0;
-  z-index: 3;
-  width: 156px !important;
-  min-width: 156px !important;
-  background: rgba(189, 214, 255, 0.12);
-}
-.ls-comparison thead th:first-child {
-  z-index: 5;
-  background: linear-gradient(135deg, rgba(191, 168, 243, 0.22), rgba(189, 214, 255, 0.28));
-}
-.ls-comparison thead th:nth-child(2),
-.ls-comparison tbody td:nth-child(2) {
-  position: sticky;
-  left: 156px;
-  z-index: 2;
-  min-width: 78px;
-  background: rgba(189, 214, 255, 0.16);
-}
-.ls-comparison thead th:nth-child(2) {
-  z-index: 4;
-  background: linear-gradient(135deg, rgba(191, 168, 243, 0.28), rgba(189, 214, 255, 0.36));
-}
-.ls-comparison .yes,
-.ls-comparison .partial {
-  font-size: 0 !important;
-  line-height: 1 !important;
-}
-.ls-comparison .yes::before,
-.ls-comparison .partial::before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-.ls-comparison .yes::before {
-  background: var(--color-brand);
-  border: 1.5px solid var(--color-brand);
-}
-.ls-comparison .partial::before {
-  background: transparent;
-  border: 1.5px solid var(--stop-middle-b);
-}
-@media (min-width: 768px) {
-  .ls-container {
-    height: calc(100vh - var(--site-header-height)) !important;
-    padding-top: 24px !important;
-    padding-bottom: 24px !important;
-  }
-  .ls-table-scroll {
-    max-height: min(72vh, 680px);
-  }
-}
-@media (max-width: 767px) {
-  .ls-section {
-    min-height: 100svh !important;
-  }
-  .ls-container {
-    height: auto !important;
-    justify-content: flex-start !important;
-    padding-top: 36px !important;
-  }
-  .ls-table-scroll {
-    max-height: 65vh;
-  }
-  .ls-comparison {
-    min-width: 700px !important;
-    font-size: 12px !important;
-  }
-  .ls-comparison thead th:first-child,
-  .ls-comparison tbody th {
-    width: 132px !important;
-    min-width: 132px !important;
-  }
-  .ls-comparison thead th:nth-child(2),
-  .ls-comparison tbody td:nth-child(2) {
-    left: 132px;
-    min-width: 68px;
-    width: 68px;
-  }
-  .ls-comparison th,
-  .ls-comparison td {
-    padding: 8px 5px !important;
-  }
-  .ls-comparison .yes::before,
-  .ls-comparison .partial::before {
-    width: 9px;
-    height: 9px;
-  }
-}
-
-/* Peace of Mind Tracked: on desktop reserve room for the footer and keep the
-   complete panel visible together with it. Footer height is measured by the
-   component script and exposed as --footer-height. */
-@media (min-width: 768px) {
-  .section-sticky-wrapper:has(.pom-section) {
-    height: calc(100vh - var(--site-header-height) - var(--footer-height, 100px)) !important;
-  }
-  .section-sticky-wrapper:has(.pom-section) > .pom-section {
-    height: calc(100vh - var(--site-header-height) - var(--footer-height, 100px)) !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    padding-top: 24px !important;
-    padding-bottom: 24px !important;
-  }
-  .pom-inner {
-    gap: 48px !important;
-  }
-}
-
 
 /* Final mobile podcast layout correction: keep the headline at the top and
    centre the card stack in the space below it. */
 @media (max-width: 767px) {
-  .ll-sheet {
-    justify-content: flex-start !important;
-  }
-  .ll-heading-wrap {
-    flex: 0 0 auto !important;
-    margin-bottom: 34px !important;
-  }
-  .ll-stack-outer {
-    flex: 1 1 auto !important;
-    min-height: 220px !important;
-    height: auto !important;
-    align-items: center !important;
-  }
   .ll-stack {
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-  }
-  .ll-pills {
-    flex: 0 0 auto !important;
-    margin-top: 24px !important;
-  }
-}
-
-/* The contributor form's inner grid must fit the height reserved for the
-   footer instead of retaining the legacy 680px minimum. */
-.legacy-contribute .form-inner {
-  min-height: 0 !important;
-}
-
-
-/* Final corrections requested: the rotating panel headline belongs in the
-   upper third on every viewport; keep the rotating word directly beneath it. */
-.exercise-banner__title {
-  top: 33% !important;
-}
-.exercise-banner__label {
-  top: 48% !important;
-}
-@media (max-width: 575px) {
-  .exercise-banner__title {
-    top: 33% !important;
-  }
-  .exercise-banner__label {
-    top: 48% !important;
-  }
-}
-
-/* Mobile podcast heading: lift it to the top content band while preserving
-   the card stack and topic-pill placement below. */
-@media (max-width: 767px) {
-  .ll-sheet {
-    padding-top: 36px !important;
-  }
-  .ll-heading {
-    margin-bottom: 24px !important;
-  }
-  .ll-heading-wrap {
-    margin-top: 0 !important;
-    margin-bottom: 14px !important;
-  }
-  .ll-pills { margin-top: 12px !important; }
-}
-
-/* Mobile comparison table: slimmer pinned feature column plus a persistent
-   visual hint that the table can be swiped horizontally. */
-@media (max-width: 767px) {
-  .ls-table-frame {
-    position: relative;
-    width: 100%;
-    padding-top: 28px;
-  }
-  .ls-scroll-cue {
-    position: absolute;
     top: 50%;
-    right: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    background: transparent;
-    color: var(--stop-dark-a);
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1;
-    pointer-events: none;
     transform: translateY(-50%);
   }
-  .ls-comparison thead th:first-child,
-  .ls-comparison tbody th {
-    width: 104px !important;
-    min-width: 104px !important;
-  }
-  .ls-comparison thead th:nth-child(2),
-  .ls-comparison tbody td:nth-child(2) {
-    left: 104px !important;
-    min-width: 64px !important;
-    width: 64px !important;
-  }
-}
-@media (min-width: 768px) {
-  .ls-scroll-cue {
-    display: none;
+  .ll-pills {
+    flex: 0 0 auto;
   }
 }
 
 /* Peace of Mind: keep the heading at the top, but centre the supporting
    content vertically in the remaining mobile panel space. */
 @media (max-width: 767px) {
-  .pom-section {
-    padding-top: 24px !important;
-    padding-bottom: 24px !important;
-  }
-  .pom-inner {
-    height: 100% !important;
-    min-height: 0 !important;
-    align-items: stretch !important;
-    gap: 20px !important;
-  }
   .pom-content {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    flex-direction: column !important;
-    min-height: 0 !important;
+    flex-direction: column;
+    min-height: 0;
     width: 100%;
   }
-  .pom-heading {
-    flex: 0 0 auto !important;
-  }
-  .pom-card { margin-left: auto !important; margin-right: auto !important; }
-  .pom-day-labels, .pom-slot-row { width: 100%; max-width: 240px; margin-left: auto !important; margin-right: auto !important; }
   .pom-details {
     display: flex;
     flex: 1 1 auto;
@@ -1500,31 +812,12 @@ h6 {
   }
 }
 
-
 /* Final mobile refinements requested for the landing page. */
 @media (max-width: 767px) {
-  .brain-cortex { justify-content: center !important; padding-top: 20px !important; padding-bottom: 20px !important; }
-  .brain-cortex > .landing-container { width: 100%; flex: 0 0 auto; }
-  .brain-cortex__grid { margin-top: 44px !important; }
-  .brain-cortex__title, .premium__title { position: relative !important; top: -30px !important; }
-  .premium { justify-content: center !important; padding-top: 20px !important; padding-bottom: 20px !important; }
-  .premium__inner { padding-top: 0 !important; }
-  .premium__grid { margin-top: 30px !important; }
-  .stat-card { margin-top: 0 !important; }
-  .have-everything__desc { margin-top: 27px !important; }
-  .have-everything__content .btn-primary { margin-top: 34px !important; }
+  .brain-cortex__title, .premium__title { position: relative; }
   .fun-section { background-color: var(--stop-dark-b) !important; background-image: var(--gradient-dark) !important; background-attachment: scroll !important; }
-  .hf-grad { background: var(--gradient-text-on-dark) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; background-clip: text !important; }
+  .hf-grad { background: var(--gradient-text-on-dark) !important; -webkit-background-clip: text !important; background-clip: text !important; }
 }
-@media (max-width: 575px) {
-  .brain-cortex__grid { margin-top: 38px !important; }
-  .premium__grid { margin-top: 24px !important; }
-}
-@media (min-width: 768px) {
-  .have-everything__desc { margin-top: 30px !important; }
-  .have-everything__content .btn-primary { margin-top: 38px !important; }
-}
-
 
 /* Shared design tokens: secondary pages follow the landing page's type and brand palette. */
 :root {
@@ -1573,33 +866,6 @@ main h6 {
 .legacy-contact .contact-copy h2 {
   color: #fff;
 }
-
-/* Very dark landing panels use the same text gradient as Curated Podcasts. */
-.brain-cortex__title,
-.have-everything__title,
-.premium__title,
-.hf-heading,
-.ai-section__title,
-.gh-heading,
-.na-heading,
-.ls-heading,
-.pom-heading,
-.ll-heading {
-  background: var(--title-gradient-on-dark);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-/* Happiness Compounds sits on a white background, so keep its solid brand title. */
-.happiness__title {
-  background: none;
-  -webkit-text-fill-color: var(--title-color-on-white);
-  color: var(--title-color-on-white);
-}
-
-/* Secondary-page titles follow the same background-aware title palette. */
 /* White-background content pages */
 .blog-post__title,
 .blog-page .blog-card__title,
@@ -1610,22 +876,12 @@ main > section:not(.corp-hero):not(.legacy-contact .contact-main) .container > h
   color: var(--title-color-on-white);
 }
 
-/* The blog hero uses the title gradient; the corporate hero uses solid white text. */
-.blog-page .blog-hero__title {
-  background: var(--title-gradient-on-dark);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
 /* Corporate hero is on a light background: keep the heading solid white. */
 .corporate-page .corp-hero__copy h1 {
   background: none !important;
   background-image: none !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
-  -webkit-text-fill-color: #fff !important;
   color: #fff !important;
 }
 
@@ -1634,37 +890,20 @@ main > section:not(.corp-hero):not(.legacy-contact .contact-main) .container > h
   color: #fff;
 }
 
-
-
 /* Landing-page title contrast overrides requested for the current design pass. */
 .brain-cortex__title {
   background: none !important;
-  -webkit-text-fill-color: var(--color-brand) !important;
   color: var(--color-brand) !important;
 }
 .have-everything__title,
 .premium__title {
   background: none !important;
-  -webkit-text-fill-color: #fff !important;
   color: #fff !important;
 }
 .pom-heading {
   background: none !important;
-  -webkit-text-fill-color: var(--color-text-dark) !important;
   color: var(--color-text-dark) !important;
-  text-shadow: 0 0 40px rgba(95, 66, 197, 0.3) !important;
 }
 .pom-heading span {
-  -webkit-text-fill-color: var(--color-purple-deep) !important;
   color: var(--color-purple-deep) !important;
-}
-
-
-/* Final mobile spacing pass: avoid older shared rules pushing podcast cards down. */
-@media (max-width: 767px) {
-  .hf-container { padding-top: 0 !important; }
-  .ll-heading-wrap { margin-bottom: 4px !important; }
-  .ll-heading { margin-bottom: 8px !important; }
-  .ll-sub { margin-top: 8px !important; margin-bottom: 0 !important; }
-  .ll-stack-outer { margin-top: 0 !important; }
 }

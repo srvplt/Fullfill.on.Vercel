@@ -11,7 +11,9 @@ import '../styles/launch-special.css';
   const frame = document.querySelector('#ls-video-frame');
   if (frame) {
     const mobileQuery = window.matchMedia('(max-width: 767px)');
+    let watching = false;
     const renderVideo = () => {
+      if (!watching) return;
       const isMobile = mobileQuery.matches;
       const videoId = isMobile ? 'InRmhsLv2NQ' : 'HCBZhlPYVIM';
       const title = isMobile ? 'Fullfill mobile app video' : 'Fullfill desktop app video';
@@ -38,7 +40,13 @@ import '../styles/launch-special.css';
       frame.replaceChildren(iframe);
     };
 
-    renderVideo();
+    // The YouTube player is heavy, so it only loads when the visitor gets near it.
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer.disconnect();
+      watching = true;
+      renderVideo();
+    }, { rootMargin: '150% 0px' }).observe(frame);
     if (mobileQuery.addEventListener) {
       mobileQuery.addEventListener('change', renderVideo);
     } else {

@@ -2,40 +2,34 @@
 import '../styles/hero.css';
 import { Image } from 'astro:assets';
 import logoNameOnly from '../assets/images/fullfill-wordmark-white.png';
-import finalImg from '../assets/images/final.png';
 ---
 
 <section class="hero" id="hero">
   <div class="landing-container hero__inner">
     <div class="hero__phone">
-      <video id="hp-video-comp" autoplay loop muted playsinline class="hero__phone-video">
-        <source src="/images/final.mov" type='video/quicktime; codecs="ap4h"'>
-        <source src="/images/final.webm" type="video/webm">
-      </video>
-      <Image id="fallback-img-comp" src={finalImg} alt="Fullfill App" class="hero__phone-video" width={390} height={844} loading="eager" style="display: none;" />
+      {/* A still shows at once; the moving phone replaces it. Safari cannot play WebM with a transparent background, so Apple browsers get an animated WebP. */}
+      <img id="hero-phone" src="/images/app-phone-still.webp" alt="Fullfill app" class="hero__phone-video" width="360" height="640" fetchpriority="high" />
       <script is:inline>
-        (function() {
-          const video = document.getElementById('hp-video-comp');
-          const img = document.getElementById('fallback-img-comp');
-          if (video && img) {
-            const userAgent = navigator.userAgent;
-            const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent);
-            let activeEl;
-            if (isAppleMobile) {
-              const iOSVersion = parseInt(userAgent.match(/iPhone OS (\d+)_/)?.[1] || 0);
-              activeEl = (iOSVersion >= 16) ? video : img;
-            } else {
-              activeEl = video;
-            }
-            activeEl.style.display = 'block';
-            if (activeEl === video) img.style.display = 'none';
-            else { video.style.display = 'none'; video.pause(); }
+        (function () {
+          const still = document.getElementById('hero-phone');
+          if (/Apple/.test(navigator.vendor)) {
+            window.addEventListener('load', function () {
+              const moving = new Image();
+              moving.onload = function () { still.src = moving.src; };
+              moving.src = '/images/app-phone.webp';
+            });
+            return;
           }
+          const video = document.createElement('video');
+          Object.assign(video, { muted: true, loop: true, autoplay: true, playsInline: true, width: 360, height: 640, className: still.className, src: '/images/app-phone.webm' });
+          video.setAttribute('aria-label', still.alt);
+          video.addEventListener('playing', function () { still.replaceWith(video); video.play(); }, { once: true });
+          video.play().catch(function () {});
         })();
       </script>
     </div>
     <div class="hero__content">
-      <Image src={logoNameOnly} alt="Fullfill" class="hero__logo" width={logoNameOnly.width} height={logoNameOnly.height} />
+      <Image src={logoNameOnly} alt="Fullfill" class="hero__logo" width={500} loading="eager" />
       <h1 class="hero__headline">your personal trainer for a <span class="accent">happier mind</span></h1>
       <a href="/try" class="btn-primary">stop scrolling. start living.</a>
     </div>

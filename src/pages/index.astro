@@ -58,6 +58,17 @@ import PeaceOfMind from '../components/PeaceOfMind.astro';
 </Layout>
 
 <script>
+  // Background pictures marked data-bg load shortly before they scroll into view.
+  const pictures = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target as HTMLElement;
+      el.style.backgroundImage = el.dataset.bg ?? '';
+      pictures.unobserve(el);
+    });
+  }, { rootMargin: '150% 0px' });
+  document.querySelectorAll('[data-bg]').forEach((el) => pictures.observe(el));
+
   document.addEventListener('DOMContentLoaded', () => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {

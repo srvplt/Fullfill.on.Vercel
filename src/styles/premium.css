@@ -1,32 +1,11 @@
 .premium {
-  padding: 70px 0;
-  background-image: var(--gradient-hero);
   text-align: center;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.premium__inner {
-  width: 100%;
-}
-
-.premium__title {
-  font-family: var(--font-urbanist);
-  font-size: 40px;
-  font-weight: 700;
-  color: var(--color-white);
-  margin: 0 0 0;
-  line-height: 1.1;
 }
 
 .premium__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
-  max-width: 1104px;
-  margin: 40px auto 0;
 }
 
 .stat-card {
@@ -34,11 +13,8 @@
   flex-direction: column;
   align-items: center;
   padding: 30px;
-  background-image: linear-gradient(to bottom, rgba(128, 151, 255, 0.5), rgba(169, 201, 255, 0.5));
   border-radius: 20px;
   min-height: 306px;
-  height: auto;
-  margin-top: 33px;
   transition: transform 0.3s;
 }
 
@@ -54,14 +30,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-bg-light);
   border-radius: 50%;
-  box-sizing: border-box;
 }
 
 .stat-card__icon img {
-  width: 64px;
-  height: 64px;
   object-fit: contain;
 }
 
@@ -69,42 +41,28 @@
   font-family: var(--font-urbanist);
   font-size: 48px;
   font-weight: 700;
-  color: var(--color-white);
   margin: 14px auto 0;
 }
 
 .stat-card__label {
-  font-family: var(--font-open-sans);
-  font-size: 18px;
-  line-height: 1.2;
-  color: var(--color-white);
   margin: 0 auto 0;
-  text-align: center;
 }
 
 @media (max-width: 991px) {
   .premium__grid {
     gap: 10px;
-    max-width: 100%;
   }
 }
 
 @media (max-width: 767px) {
-  .premium {
-    padding: 50px 0;
-    min-height: auto;
-  }
 
   .premium__grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    padding: 0 16px;
   }
 
   .stat-card {
     min-height: auto;
     padding: 24px 16px;
-    margin-top: 10px;
   }
 
   .stat-card__icon {
@@ -117,80 +75,39 @@
     width: 44px;
     height: 44px;
   }
-
-  .stat-card__label {
-    font-size: 16px;
-  }
-
-  .premium__title {
-    font-size: 38px;
-    padding: 0 16px;
-  }
 }
 
 @media (max-width: 575px) {
-  .premium {
-    padding: 40px 0;
-  }
-
-  .premium__title {
-    font-size: 30px;
-  }
 
   .premium__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 100%;
-    padding: 0 16px;
-    gap: 10px;
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .stat-card {
     min-height: 0;
-    margin-top: 8px;
     padding: 18px 10px;
   }
 
   .stat-card__number {
     font-size: 34px;
   }
-
-  .stat-card__label {
-    font-size: 14px;
-  }
 }
-
-
-/* Mobile: centre the massive content library title and four stat cards as one group. */
-@media (max-width: 767px) {
-  .premium { justify-content: center !important; padding-top: 20px !important; padding-bottom: 20px !important; }
-  .premium__inner { padding-top: 0 !important; }
-  .premium__grid { margin-top: 30px !important; }
-  .stat-card { margin-top: 0 !important; }
-}
-@media (max-width: 575px) { .premium__grid { margin-top: 24px !important; } }
-
 
 /* Keep the title white and use the top-navigation gradient on all four content cards. */
 .premium__title {
   background: none !important;
-  -webkit-text-fill-color: #fff !important;
   color: #fff !important;
 }
 .premium .stat-card { background: var(--gradient-middle) !important; }
-
 
 /* Lighter, airy gradient for the four content-library cards. */
 .premium .stat-card { background: var(--gradient-light) !important; }
 .premium .stat-card__number, .premium .stat-card__label { color: #fff !important; }
 
-
 /* Massive content library: use two closely related blue tones, without the pink/lavender cast. */
 .premium {
   background-image: linear-gradient(110deg, #BDD6FF 0%, #B4CCF5 100%) !important;
 }
-
 
 /* Restore the original hero gradient for the massive content library. */
 .premium {

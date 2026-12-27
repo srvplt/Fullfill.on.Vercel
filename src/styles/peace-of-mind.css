@@ -1,12 +1,7 @@
 /* ── Section ── */
 .pom-section {
-  position: relative;
   overflow: hidden;
-  background: var(--gradient-hero);
-  min-height: 85vh;
   display: flex;
-  align-items: center;
-  padding: 60px 0;
 }
 
 /* Radial dot grid overlay */
@@ -23,13 +18,10 @@
 .pom-inner {
   position: relative;
   z-index: 1;
-  width: 100%;
   max-width: 1140px;
   margin: 0 auto;
-  padding: 0 24px;
   display: flex;
   align-items: center;
-  gap: 80px;
 }
 
 /* ── Left text content ── */
@@ -38,33 +30,11 @@
 }
 
 .pom-heading {
-  font-family: var(--font-urbanist);
-  font-size: 40px;
-  font-weight: 700;
-  color: var(--color-text-dark);
-  text-shadow: 0 0 40px rgba(95, 66, 197, 0.3);
-  line-height: 1.2;
   margin: 0 0 15px;
-}
-
-.pom-heading span {
-  color: var(--color-purple-deep);
-}
-
-.pom-subtitle {
-  font-style: italic;
-  opacity: 0.8;
-  color: var(--color-text-body);
-  font-size: 20px;
-  font-weight: 300;
-  line-height: 1.4;
-  margin: 0 0 0;
 }
 
 /* Progress section wrapper */
 .pom-adherence {
-  margin-top: 60px;
-  max-width: 320px;
   margin-bottom: 25px;
 }
 
@@ -134,7 +104,6 @@
   padding: 25px;
   width: 260px;
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
 }
 
@@ -279,77 +248,42 @@
 }
 
 /* ── Responsive ── */
-@media (max-width: 991px) {
-  .pom-inner {
-    gap: 48px;
-  }
-}
 
 @media (max-width: 767px) {
-  .pom-section {
-    padding: 50px 0;
-    min-height: auto;
-  }
 
   .pom-inner {
-    flex-direction: column;
     text-align: center;
-    gap: 40px;
-  }
-
-  .pom-heading {
-    font-size: 32px;
-  }
-
-  .pom-subtitle {
-    font-size: 16px;
   }
 
   .pom-chips {
     justify-content: center;
   }
 
-  .pom-pill-row {
-    justify-content: center;
-  }
-
   .pom-card {
     width: 100%;
-    max-width: 300px;
-  }
-}
-
-@media (max-width: 480px) {
-  .pom-heading {
-    font-size: 28px;
   }
 }
 
 /* Mobile: centre the weekday tracker grid within its glass card. */
 @media (max-width: 767px) {
-  .pom-card { margin-inline: auto !important; }
   .pom-day-labels,
   .pom-slot-row {
     width: 100%;
     max-width: 240px;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
-
 
 /* Restore the original solid two-tone Peace of Mind heading. */
 .pom-heading {
   background: none !important;
   -webkit-text-fill-color: var(--color-text-dark) !important;
   color: var(--color-text-dark) !important;
-  text-shadow: 0 0 40px rgba(95, 66, 197, 0.3) !important;
+  text-shadow: 0 0 40px rgba(95, 66, 197, 0.3);
 }
 .pom-heading span {
   -webkit-text-fill-color: var(--color-purple-deep) !important;
   color: var(--color-purple-deep) !important;
 }
 .pom-card { transform: translateY(-12px); }
-@media (max-width: 767px) {
-  .pom-card { transform: translateY(-8px); }
-}

@@ -1,9 +1,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--gradient-light);
   padding: 20px 0 30px;
-  margin-bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,7 +9,6 @@
 
 .hero__inner {
   display: flex;
-  align-items: center;
   justify-content: center;
   gap: 0;
   min-height: 420px;
@@ -25,7 +22,6 @@
   align-items: flex-end;
   height: 100%;
   position: relative;
-  padding-right: 0;
 }
 
 .hero__phone video,
@@ -33,25 +29,12 @@
   max-width: 320px;
   width: 100%;
   height: auto;
-  display: block;
   object-fit: contain;
   background: transparent !important;
   background-color: transparent !important;
   border-radius: 36px;
   position: relative;
   z-index: 2;
-}
-
-.hero__phone-img {
-  max-width: 320px;
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
 }
 
 .hero__content {
@@ -65,32 +48,14 @@
 }
 
 .hero__logo {
-  display: block;
   margin-bottom: 4px;
-  width: 220px;
   max-width: 100%;
   height: auto;
   object-fit: contain;
 }
 
 .hero__headline {
-  font-family: var(--font-urbanist);
-  font-size: 36px;
-  line-height: 1.2;
-  font-weight: 700;
-  color: var(--color-white);
   margin: 0;
-}
-
-.hero__subtext {
-  font-family: var(--font-urbanist);
-  font-size: 24px;
-  line-height: 1.2;
-  font-weight: 300;
-  color: var(--color-white);
-  margin: 0;
-  margin-top: 4px;
-  margin-bottom: 24px;
 }
 
 @media (max-width: 991px) {
@@ -101,35 +66,23 @@
   .hero__phone img {
     max-width: 300px;
   }
-
-  .hero__brand {
-    font-size: 34px;
-  }
-
-  .hero__headline {
-    font-size: 24px;
-  }
 }
 
 @media (max-width: 767px) {
   .hero {
     padding-top: 0;
-    padding-bottom: 0;
     height: calc(100svh - var(--site-header-height));
-    min-height: 0;
     max-height: calc(100svh - var(--site-header-height));
   }
 
   /* Override landing-container horizontal padding — each column handles its own */
   .hero__inner {
     flex-direction: column;
-    align-items: flex-start;
     justify-content: flex-start;
     padding-left: 0 !important;
     padding-right: 0 !important;
     min-height: 0;
     height: 100%;
-    gap: 0;
   }
 
   /* Phone column: full width, LEFT-aligned, sits at bottom of its container */
@@ -138,9 +91,7 @@
     max-width: none;
     width: 100%;
     justify-content: flex-start;
-    align-items: flex-end;
     padding-left: 20px;
-    padding-right: 0;
   }
 
   /* Video/image: auto width derived from height, hugs left-bottom */
@@ -154,8 +105,6 @@
 
   .hero__phone img {
     max-width: none;
-    height: 95%;
-    width: auto;
   }
 
   /* Text column: left 40px indent matching reference, right 24px */
@@ -164,28 +113,16 @@
     max-width: 100%;
     padding: 10px 24px 30px 40px;
     width: 100%;
-    align-items: flex-start;
     text-align: left;
     gap: 4px;
   }
 
   .hero__headline {
-    font-size: 27px;
-    line-height: 1.1;
-    text-align: left;
     margin-bottom: 2px;
   }
 
-  .hero__subtext {
-    font-size: 18px;
-    margin-top: 6px;
-    margin-bottom: 0;
-  }
-
   .hero__logo {
-    width: 190px;
-    max-width: 100%;
-    margin-bottom: 2px !important;
+    margin-bottom: 2px;
   }
 
   /* Button: left-aligned on mobile */
@@ -207,18 +144,5 @@
 
   .hero__content {
     padding: 10px 20px 28px 32px;
-  }
-
-  .hero__headline {
-    font-size: 27.2px;
-  }
-
-  .hero__subtext {
-    font-size: 18px;
-  }
-
-  .hero__logo {
-    width: 175px;
-    max-width: 100%;
   }
 }
