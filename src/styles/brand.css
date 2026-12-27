@@ -398,8 +398,10 @@ main { background-color: var(--color-bg-light); }
 #panic-arrives .bx-text { font-family: var(--font-urbanist) !important; font-size: 18px !important; line-height: 1.5 !important; }
 @media(max-width:767px) { #panic-arrives .bx-text { font-size: 16px !important; } }
 
-/* Archetype icons keep a soft version of their own colour. */
-.fa-card__icon { filter: saturate(.8) drop-shadow(0 1px 3px rgba(14,47,121,.25)) !important; opacity: 1 !important; }
+/* Archetype icons: thin lines, each in one pale tint. */
+.fa-card__icon { filter: none !important; opacity: 1 !important; line-height: 0 !important; }
+.fa-card__icon svg { width: 30px; height: 30px; stroke-width: 1.6; }
+@media(max-width:767px) { .fa-card__icon svg { width: 24px; height: 24px; } }
 
 /* Reviews: drawn portraits and arrows below the box. */
 .iw-avatar { width: 52px; height: 52px; flex-basis: 52px; overflow: hidden; }
@@ -407,3 +409,20 @@ main { background-color: var(--color-bg-light); }
 .iw-controls { gap: 16px; margin-top: 20px; }
 .iw-controls .iw-arrow { width: 44px; height: 44px; padding: 0; line-height: 1; }
 @media(max-width:767px) { .iw-wrap { padding: 0 20px; } .iw-controls { margin-top: 16px; } }
+
+/* One emphasised word per title: Playfair italic in the title's own colour. */
+.hl {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  letter-spacing: 0;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+/* Content library: white icons on the 4C icon gradient. */
+#premium-content .stat-card__icon { background: linear-gradient(160deg, #698CCF 0%, #7971D4 50%, #8A4BE1 100%) !important; }
+#premium-content .stat-card__icon img { filter: brightness(0) invert(1); }
+
+/* Faster image changes in "fullfill is fun". */
+.hf-video-card { transition: transform .45s ease, opacity .35s ease !important; }

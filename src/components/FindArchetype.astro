@@ -1,15 +1,27 @@
 ---
+// Line icons from Lucide (ISC licence).
+import batteryIcon from '../assets/icons/battery.svg?raw';
+import cableIcon from '../assets/icons/cable.svg?raw';
+import moonIcon from '../assets/icons/moon.svg?raw';
+import cloudfogIcon from '../assets/icons/cloud-fog.svg?raw';
+import heartIcon from '../assets/icons/heart.svg?raw';
+import compassIcon from '../assets/icons/compass.svg?raw';
+import leafIcon from '../assets/icons/leaf.svg?raw';
+import unlinkIcon from '../assets/icons/unlink.svg?raw';
+import musicIcon from '../assets/icons/music.svg?raw';
+import dramaIcon from '../assets/icons/drama.svg?raw';
+
 const archetypes = [
-  { name: 'The Driven but Drained', icon: '⚡' },
-  { name: 'The Wired and Tired', icon: '🌙' },
-  { name: 'The Midnight Thinker', icon: '💭' },
-  { name: 'The Lost in the Fog', icon: '☁️' },
-  { name: 'The Heavy Hearted', icon: '💙' },
-  { name: 'The Autopilot Aviator', icon: '🧭' },
-  { name: 'The Silently Slipping', icon: '🍂' },
-  { name: 'The Disconnected Soul', icon: '🫧' },
-  { name: 'The Out of Sync Self', icon: '🎵' },
-  { name: 'The Masked Smile', icon: '🎭' },
+  { name: 'The Driven but Drained', icon: batteryIcon, tint: '#FFD2C2' },
+  { name: 'The Wired and Tired', icon: cableIcon, tint: '#C3D8FF' },
+  { name: 'The Midnight Thinker', icon: moonIcon, tint: '#FFE9B8' },
+  { name: 'The Lost in the Fog', icon: cloudfogIcon, tint: '#D6E4FF' },
+  { name: 'The Heavy Hearted', icon: heartIcon, tint: '#FFCBDB' },
+  { name: 'The Autopilot Aviator', icon: compassIcon, tint: '#C8EEE6' },
+  { name: 'The Silently Slipping', icon: leafIcon, tint: '#D2EBC8' },
+  { name: 'The Disconnected Soul', icon: unlinkIcon, tint: '#DDD3FF' },
+  { name: 'The Out of Sync Self', icon: musicIcon, tint: '#C3D8FF' },
+  { name: 'The Masked Smile', icon: dramaIcon, tint: '#FFDDC9' },
 ];
 ---
 <section class="fa-section" id="archetypes">
@@ -23,7 +35,7 @@ const archetypes = [
     <div class="fa-grid">
       {archetypes.map((a) => (
         <a href="/try" class="fa-card" aria-label={`Discover ${a.name} in the Fullfill app`}>
-          <span class="fa-card__icon" aria-hidden="true">{a.icon}</span>
+          <span class="fa-card__icon" aria-hidden="true" style={`color:${a.tint}`} set:html={a.icon} />
           <h3>{a.name}</h3>
         </a>
       ))}

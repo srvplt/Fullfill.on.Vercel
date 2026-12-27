@@ -2,17 +2,26 @@
 import '../styles/fun-section.css';
 import { getImage } from 'astro:assets';
 
-import cardBreathwork from '../assets/images/banner/unsplash-1545389336.jpg';
-import cardFocusFlow  from '../assets/images/banner/unsplash-focus-flow.jpg';
-import cardStretch    from '../assets/images/banner/unsplash-1518611012118.jpg';
-import cardSleepYoga  from '../assets/images/banner/unsplash-1419242902214.jpg';
-import cardVinyasa    from '../assets/images/banner/unsplash-1544367567.jpg';
+// Card images from the app. None of these appear in the "complete mental wellness" box.
+import jump from '../assets/images/fun/jump.webp';
+import malimusic from '../assets/images/fun/mali-music.webp';
+import runhills from '../assets/images/fun/run-hills.webp';
+import doodle from '../assets/images/fun/doodle.webp';
+import fruit from '../assets/images/fun/fruit.webp';
+import runcity from '../assets/images/fun/run-city.webp';
+import bath from '../assets/images/fun/bath.webp';
+import harp from '../assets/images/fun/harp.webp';
 
-const card1   = await getImage({ src: cardBreathwork, format: 'webp', width: 600 });
-const card2   = await getImage({ src: cardFocusFlow,  format: 'webp', width: 600 });
-const card3   = await getImage({ src: cardStretch,    format: 'webp', width: 600 });
-const card4   = await getImage({ src: cardSleepYoga,  format: 'webp', width: 600 });
-const card5   = await getImage({ src: cardVinyasa,    format: 'webp', width: 600 });
+const cards = await Promise.all([
+  { src: jump, label: 'jumpstart your day' },
+  { src: malimusic, label: 'drums from mali' },
+  { src: runhills, label: 'run to rock' },
+  { src: doodle, label: 'mindful doodling' },
+  { src: fruit, label: 'eat the rainbow' },
+  { src: runcity, label: 'run to rap' },
+  { src: bath, label: 'candlelit bath' },
+  { src: harp, label: 'celtic harp' },
+].map(async (c) => ({ label: c.label, url: (await getImage({ src: c.src, format: 'webp', width: 600 })).src })));
 ---
 
 <section class="fun-section" id="sec-habit-feed">
@@ -23,33 +32,19 @@ const card5   = await getImage({ src: cardVinyasa,    format: 'webp', width: 600
     <!-- Left: Phone with cycling cards -->
     <div class="hf-phone-area">
       <div class="hf-phone-frame">
-        <div class="hf-video-card active"
-          style={`background-image: linear-gradient(transparent, rgba(0,0,0,0.8)), url('${card1.src}')`}>
-          <p>daily breathwork</p>
-        </div>
-        <div class="hf-video-card"
-          style={`background-image: linear-gradient(transparent, rgba(0,0,0,0.8)), url('${card2.src}')`}>
-          <p>focus flow</p>
-        </div>
-        <div class="hf-video-card"
-          style={`background-image: linear-gradient(transparent, rgba(0,0,0,0.8)), url('${card3.src}')`}>
-          <p>morning stretch</p>
-        </div>
-        <div class="hf-video-card"
-          style={`background-image: linear-gradient(transparent, rgba(0,0,0,0.8)), url('${card4.src}')`}>
-          <p>deep sleep yoga</p>
-        </div>
-        <div class="hf-video-card"
-          style={`background-image: linear-gradient(transparent, rgba(0,0,0,0.8)), url('${card5.src}')`}>
-          <p>mindful vinyasa</p>
-        </div>
+        {cards.map((c, i) => (
+          <div class:list={['hf-video-card', { active: i === 0 }]}
+            style={`background-image: linear-gradient(transparent 55%, rgba(0,0,0,0.6)), url('${c.url}')`}>
+            <p>{c.label}</p>
+          </div>
+        ))}
       </div>
     </div>
 
     <!-- Right: Text + CTA -->
     <div class="hf-text-area">
       <div class="hf-heading-group">
-        <h2 class="hf-heading"><span class="hf-grad">fullfill is fun</span></h2>
+        <h2 class="hf-heading"><span class="hf-grad">fullfill is <em class="hl">fun</em></span></h2>
         <p class="hf-text">engaging content brings you back, reinforcing positive habit-loops for lasting wellness.</p>
       </div>
     </div>
@@ -77,7 +72,7 @@ const card5   = await getImage({ src: cardVinyasa,    format: 'webp', width: 600
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            timer = setInterval(cycle, 3000);
+            timer = setInterval(cycle, 1300);
           } else {
             clearInterval(timer);
           }
@@ -85,7 +80,7 @@ const card5   = await getImage({ src: cardVinyasa,    format: 'webp', width: 600
       }, { threshold: 0.3 });
       obs.observe(section);
     } else {
-      timer = setInterval(cycle, 3000);
+      timer = setInterval(cycle, 1300);
     }
   })();
 </script>
