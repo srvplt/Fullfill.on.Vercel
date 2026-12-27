@@ -445,3 +445,6 @@ main { background-color: var(--color-bg-light); }
   }
   .site-footer::after { background: #5438A0 !important; }
 }
+
+/* Real reviewer photos replace the drawn portraits one by one. */
+.iw-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
