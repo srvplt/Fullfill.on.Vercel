@@ -1,5 +1,11 @@
 ---
 import despinaPhoto from '../assets/images/reviewers/despina.webp';
+import preetishaPhoto from '../assets/images/reviewers/preetisha.webp';
+import davidPhoto from '../assets/images/reviewers/david.webp';
+import ullaasPhoto from '../assets/images/reviewers/ullaas.webp';
+import oliverPhoto from '../assets/images/reviewers/oliver.webp';
+import kolePhoto from '../assets/images/reviewers/kole.webp';
+import jimohPhoto from '../assets/images/reviewers/jimoh.webp';
 
 // Placeholder portraits: drawn figures, not photos, so no stranger's face stands in for a real reviewer.
 const portraits = [
@@ -14,13 +20,13 @@ const portraits = [
 
 const reviews = [
   { quote: 'Intuitive and genuinely easy to integrate into daily life. Realistic about the time people can truly dedicate to themselves.', name: 'Despina L.', photo: despinaPhoto.src },
-  { quote: 'Quite a different take from the regular breathing meditation apps. I like that it is more complete with the 4C library.', name: 'Oliver N.' },
-  { quote: 'Clutter free and helps me stay focussed and calm, after chaotic days.', name: 'Ullaas M.' },
+  { quote: 'Quite a different take from the regular breathing meditation apps. I like that it is more complete with the 4C library.', name: 'Oliver N.', photo: oliverPhoto.src },
+  { quote: 'Clutter free and helps me stay focussed and calm, after chaotic days.', name: 'Ullaas M.', photo: ullaasPhoto.src },
   // From Google Play, checked 26 Dec 2026. Words are the reviewers' own; longer reviews are cut to whole sentences.
-  { quote: 'The guided content and habit tracker make it practical for everyday use, and the calming design makes the app feel welcoming.', name: 'Kole O.' },
-  { quote: 'I like the visuals in the app. The courses are well thought out and fit my archetype.', name: 'Jimoh O.' },
-  { quote: 'The reminders and tracking features make it easier to build positive habits over time. A very helpful tool for personal growth!', name: 'Preetisha S.' },
-  { quote: 'Their journal page is amazing. Looking forward to finishing my 365 grid view of the year.', name: 'David A.' },
+  { quote: 'The guided content and habit tracker make it practical for everyday use, and the calming design makes the app feel welcoming.', name: 'Kole O.', photo: kolePhoto.src },
+  { quote: 'I like the visuals in the app. The courses are well thought out and fit my archetype.', name: 'Jimoh O.', photo: jimohPhoto.src },
+  { quote: 'The reminders and tracking features make it easier to build positive habits over time. A very helpful tool for personal growth!', name: 'Preetisha S.', photo: preetishaPhoto.src },
+  { quote: 'Their journal page is amazing. Looking forward to finishing my 365 grid view of the year.', name: 'David A.', photo: davidPhoto.src },
 ];
 ---
 <section class="iw-section" id="reviews">
@@ -34,7 +40,7 @@ const reviews = [
             <figure class="iw-card" aria-label={r.name} aria-hidden={i >= reviews.length ? 'true' : undefined}>
               <div class="iw-person">
                 <span class="iw-avatar" aria-hidden="true">
-                  {r.photo ? <img src={r.photo} alt="" width="52" height="52" loading="lazy" /> : ((f) => (
+                  {r.photo ? <img src={r.photo} alt="" width="64" height="64" loading="lazy" /> : ((f) => (
                     <svg viewBox="0 0 64 64" focusable="false">
                       <rect width="64" height="64" fill={f.bg} />
                       {f.back && <path d={f.back} fill={f.hair} />}

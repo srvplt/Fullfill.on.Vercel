@@ -160,9 +160,10 @@
 #brain-cortex .cortex-card__icon { background: #3E6FE3 !important; }
 #premium-content .stat-card__icon { background: #6990EA !important; }
 #premium-content .premium__title, #premium-content .stat-card__number, #premium-content .stat-card__label {
-  color: var(--brand-navy) !important;
-  -webkit-text-fill-color: var(--brand-navy) !important;
+  color: var(--brand-cta) !important;
+  -webkit-text-fill-color: var(--brand-cta) !important;
 }
+#premium-content .stat-card__label { font-weight: 500 !important; }
 #reviews .iw-card { font-family: var(--font-urbanist); }
 #peace-of-mind .pom-chip { display: inline-flex; align-items: center; gap: 4px; line-height: 1.4; }
 #peace-of-mind .pom-reminder { text-align: left; }
@@ -223,4 +224,27 @@
 @media (min-width: 768px) and (max-width: 991px) {
   #fullfill-ai { padding-bottom: 104px; }
   #fullfill-ai .ai-section__book-img { width: auto; max-width: 100%; height: min(48svh, 560px); }
+}
+
+/* Reviews: large boxes that grow with the screen. */
+#reviews .iw-card { min-height: clamp(220px, 40svh, 360px); padding: 28px !important; }
+#reviews .iw-card blockquote { font-size: 20px !important; line-height: 1.5 !important; }
+#reviews .iw-avatar { flex-basis: 64px; width: 64px; height: 64px; }
+#reviews .iw-card figcaption { font-size: 18px; }
+@media (max-width: 767px) {
+  #reviews > .iw-wrap { padding: 0 16px !important; }
+  #reviews .iw-heading { margin-inline: -2px !important; }
+  #reviews .iw-card blockquote { font-size: 18px !important; }
+}
+@media (max-width: 767px) and (max-height: 680px) {
+  #reviews .iw-card { padding: 16px !important; }
+  #reviews .iw-card blockquote { font-size: 16px !important; line-height: 1.4 !important; }
+  #reviews .iw-avatar { flex-basis: 52px; width: 52px; height: 52px; }
+}
+/* Small laptops: room between the arrows and the footer. */
+@media (min-width: 768px) and (max-height: 760px) {
+  #reviews .iw-card { min-height: 250px; padding: 22px 26px !important; }
+  #reviews .iw-card blockquote { font-size: 18px !important; }
+  #reviews .iw-row { padding-top: 16px; }
+  #reviews .iw-controls { margin-top: 14px !important; }
 }
