@@ -326,7 +326,6 @@ html { background-color: #5438A0; scrollbar-color: #582DE5 #C8CDFA; }
 /* Browser bar on phones: Safari takes the page and header background colour. */
 body { background-color: #5438A0 !important; }
 main { background-color: var(--color-bg-light); }
-.site-header { background-color: #5438A0 !important; }
 
 /* Larger logo in the phone header. */
 @media(max-width:939px) {
@@ -426,3 +425,23 @@ main { background-color: var(--color-bg-light); }
 
 /* Faster image changes in "fullfill is fun". */
 .hf-video-card { transition: transform .45s ease, opacity .35s ease !important; }
+
+/* 4C titles in brand book blue. */
+#brain-cortex .brain-cortex__title, #brain-cortex .cortex-card__label {
+  color: #3E6FE3 !important;
+  -webkit-text-fill-color: #3E6FE3 !important;
+}
+
+/* Seamless browser bars. A browser bar can only be one flat colour, so on phones the
+   top edge of the nav and the bottom edge of the footer each fade into that colour.
+   Top bar: theme-color in Layout.astro and the header colour here, #717DD8.
+   Bottom bar: the page background above, #5438A0. */
+.site-header { background-color: #717DD8 !important; }
+@media(max-width:939px) {
+  .site-header { background-image: linear-gradient(to bottom, #717DD8 0, rgba(113,125,216,0) 100%), var(--gradient-middle) !important; }
+  .site-footer {
+    background: linear-gradient(to top, #5438A0 0, rgba(84,56,160,0) 100%),
+      linear-gradient(225deg, color-mix(in srgb, var(--stop-dark-b) 92%, #ffffff), color-mix(in srgb, var(--stop-dark-a) 92%, #ffffff)) !important;
+  }
+  .site-footer::after { background: #5438A0 !important; }
+}
