@@ -170,3 +170,15 @@
 }
 
 .cp .btn-primary { font-family: 'Poppins', sans-serif; }
+
+/* The last box and the footer together fill exactly one screen, also on short phones. */
+@media (max-width: 767px) {
+  .cp .cp-form-box { padding: 20px 0; }
+  .cp .cp-form-grid { gap: 18px; }
+}
+@media (max-width: 767px) and (max-height: 800px) {
+  .cp .cp-form-box { padding: 12px 0; }
+  .cp .cp-form-grid { gap: 12px; }
+  .cp .cp-form { grid-template-columns: 1fr 1fr; gap: 12px 10px; padding: 18px 16px; }
+  .cp .cp-form input:not([type='hidden'], [type='checkbox']), .cp .cp-form select { min-height: 44px; padding: 8px 11px; }
+}

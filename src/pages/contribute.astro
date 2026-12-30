@@ -1,391 +1,236 @@
 ---
+import '../styles/hero.css';
+import '../styles/corporate.css';
+import '../styles/contribute.css';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import FormFields from '../components/FormFields.astro';
-import fullfillIcon from '../assets/images/fullfill-wordmark-white.png';
-import heroPhone from '../assets/images/pages/contribute-phone.webp';
-import shape from '../assets/images/pages/contribute-shape.webp';
+import wordmark from '../assets/images/fullfill-wordmark-white.png';
+import meditationPhoto from '../assets/images/banner/unsplash-focus-flow.jpg';
+import yogaPhoto from '../assets/images/banner/unsplash-1544367567.jpg';
+import yogaRound from '../assets/images/banner/unsplash-1545389336.jpg';
+import strengthPhoto from '../assets/images/banner/unsplash-1518611012118.jpg';
 import podcastPhoto from '../assets/images/pages/contribute-podcast.webp';
+import blogPhoto from '../assets/images/pages/contribute-writing.webp';
+import shape from '../assets/images/pages/contribute-shape.webp';
+import phoneFrame from '../assets/images/pages/corporate-frame.webp';
+
+const types = [
+  { id: 'meditation', name: 'meditation', text: 'bring your voice', photo: meditationPhoto, pos: '50% 30%' },
+  { id: 'yoga', name: 'yoga', text: 'bring your mat', photo: yogaRound, pos: '50% 62%' },
+  { id: 'calisthenics', name: 'calisthenics', text: 'bring your bodyweight', photo: strengthPhoto, pos: '63% 20%' },
+  { id: 'ideas', name: 'podcasts and blogs', text: 'bring your ideas', photo: podcastPhoto, pos: '92% 10%' },
+];
+const gains = [
+  { name: 'a share of the revenue', text: 'we agree your share with you before you record.', d: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5V12l6 6' },
+  { name: 'your name on it', text: 'every session shows who teaches it.', d: 'M4 20h16M6 16l1-4 9-9 3 3-9 9z' },
+  { name: 'your own page', text: 'your photo, your videos and your posts, inside the app.', d: 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM12 8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM9 16c.4-1.8 1.5-2.5 3-2.5s2.6.7 3 2.5' },
+  { name: 'links back to you', text: 'website, youtube and instagram, so our users can become your followers.', d: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2' },
+];
+const steps = [
+  ['send a link', 'a video, a recording or a post you’re proud of.'],
+  ['we talk', 'about your style, your topics and your share.'],
+  ['you create', 'where you like. we send you a short guide first.'],
+  ['you’re live', 'in the app, with your name and your links.'],
+];
+const questions = [
+  ['do i get paid?', 'yes. you get a share of the revenue. we agree it in writing before you record.'],
+  ['who owns my work?', 'you do. you give us permission to use it in the app.'],
+  ['do i need a certificate?', 'for yoga and calisthenics, yes. for everything else, your work speaks for you.'],
+  ['what equipment do i need?', 'a phone, good light and a quiet room will do.'],
+  ['which language?', 'english, for now.'],
+];
 ---
 
 <Layout
-  title="Contribute to Fullfill | Wellness Content & Experts"
-  description="Become a Fullfill contributor. Share wellness articles, podcasts, guided meditation, breathwork and expertise, and reach people interested in mental wellness and personal growth."
-  keywords="Fullfill contributor, wellness content, guided meditation, breathwork, mental wellness, personal growth, mindfulness, wellness professionals, wellness articles, podcast"
+  title="Teach on Fullfill | Meditation, Yoga, Calisthenics, Podcasts"
+  description="Share your meditation, yoga, calisthenics, podcast or blog on Fullfill. Get a share of the revenue, your own page and links back to you."
+  keywords="Fullfill contributor, meditation teacher, yoga teacher, calisthenics trainer, wellness podcast, wellness blog"
   canonicalPath="/contribute/"
 >
-  <div class="legacy-contribute">
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-phone"><img src={heroPhone.src} alt="Fullfill wellness app" /></div>
-        <div class="hero-copy">
-          <h1>contribute to a<br />happier community</h1>
-          <a class="button button-light" href="#contribute-form">GET IN TOUCH</a>
+  <div class="cp ct">
+    <section class="hero" id="hero">
+      <div class="landing-container hero__inner">
+        <div class="hero__phone">
+          <img id="corp-phone" src="/images/corporate-phone-still.webp" alt="Fullfill app home screen" class="hero__phone-video" width="360" height="640" fetchpriority="high" />
+        </div>
+        <div class="hero__content">
+          <Image src={wordmark} alt="Fullfill" class="hero__logo" width={500} loading="eager" />
+          <h1 class="hero__headline">grow your reach.<br /><em class="hl">and your revenue</em>.</h1>
+          <a href="#contribute-form" class="btn-primary">join us</a>
         </div>
       </div>
     </section>
 
-    <div class="fullpage-sticky-wrapper"><section class="feature feature-white">
-      <div class="feature-inner">
-        <div class="feature-copy">
-          <h2>get featured on fullfill</h2>
-          <p>host your podcast episodes or guided meditation sessions on fullfill. we’ll feature you, with direct links to your social channel or website, so your audience grows too.</p>
-          <a class="button button-blue" href="#contribute-form">GET FEATURED</a>
-        </div>
-        <div class="feature-art feature-art-phone">
-          <img class="shape" src={shape.src} alt="" />
-          <div class="circle" style={`background-image:url('${podcastPhoto.src}')`}></div>
-        </div>
-      </div>
-    </section></div>
-
-    <div class="fullpage-sticky-wrapper"><section class="feature feature-blogging">
-      <div class="feature-inner">
-        <div class="feature-spacer"></div>
-        <div class="feature-copy feature-copy-light">
-          <h2>write. share. grow</h2>
-          <p>publish your wellness articles, reflections, or insights on fullfill. we’ll link everything back to your blog. expand your readership and inspire a wider community.</p>
-          <a class="button button-dark" href="#contribute-form">GET FEATURED</a>
+    <div class="fullpage-sticky-wrapper" id="types">
+    <section class="ct-box ct-white ct-types ct--types">
+      <div class="ct-in">
+        <h2>what do you <em class="hl">bring</em>?</h2>
+        <div class="ct-row">
+          {types.map((t) => (
+            <a class="ct-type" href={`#${t.id}`}>
+              <span class="ct-type__pic"><Image src={t.photo} alt="" width={480} style={`object-position:${t.pos}`} /></span>
+              <b>{t.name}</b><small>{t.text}</small>
+            </a>
+          ))}
         </div>
       </div>
-    </section></div>
+    </section>
+    </div>
 
-    <div class="fullpage-sticky-wrapper"><section class="feature feature-clients">
-      <div class="feature-inner">
-        <div class="feature-copy">
-          <h2>reach new clients</h2>
-          <p>list your practice on fullfill and connect with new clients looking for trusted professionals. we’ll showcase your profile, with links to your site or booking platform.</p>
-          <a class="button button-blue-outline" href="#contribute-form">GET LISTED</a>
+    <div class="fullpage-sticky-wrapper" id="meditation">
+    <section class="ct-box ct-lilac ct--meditation">
+      <div class="ct-in ct-two">
+        <div>
+          <p class="ct-kind">meditation</p>
+          <h2>your voice. <em class="hl">their calm</em>.</h2>
+          <p class="ct-say">guide people through a loud day, a short break or a long night.</p>
+          <ul class="ct-list"><li>3 to 30 minutes</li><li>one session, or a course over several days</li><li>voice only is fine. no camera needed</li></ul>
         </div>
-        <div class="clients-art"></div>
+        <div class="ct-breath"><i></i><i></i><i></i><Image src={meditationPhoto} alt="A person meditating at sunrise" width={600} /></div>
       </div>
-    </section></div>
+    </section>
+    </div>
 
-    <section class="contribute-form" id="contribute-form">
-      <div class="form-inner">
-        <div class="form-copy">
-          <h2>wish to contribute?</h2>
-          <img class="contribute-title-icon" src={fullfillIcon.src} alt="" aria-hidden="true" />
-          <form
-            name="contributor"
-            method="POST"
-            action="https://api.web3forms.com/submit"
-            data-ff-form
-            class="legacy-form"
-          >
-            <FormFields subject="New contributor message" />
-            <input type="text" name="name" placeholder="your name" aria-label="Name" autocomplete="name" required />
-            <input type="email" name="email" placeholder="your email address" aria-label="Email" autocomplete="email" required />
-            <textarea name="message" rows="6" placeholder="your message" aria-label="Message" required></textarea>
-            <button class="button button-submit" type="submit">Send Message</button>
-          </form>
+    <div class="fullpage-sticky-wrapper" id="yoga">
+    <section class="ct-box ct-yoga ct--yoga">
+      <Image src={yogaPhoto} alt="A woman in a yoga pose at sunset" class="ct-yoga__photo" widths={[900, 1600]} sizes="(max-width: 767px) 220vw, 100vw" />
+      <div class="ct-in">
+        <div class="ct-card">
+          <p class="ct-kind">yoga</p>
+          <h2>one mat. <br /><em class="hl">many living rooms</em>.</h2>
+          <p class="ct-say">on a chair, on the floor or in bed. for first-timers and for experts.</p>
+          <ul class="ct-list"><li>10 to 30 minutes, on video</li><li>your whole body in the picture</li><li>clear spoken cues</li></ul>
         </div>
-        <div class="form-art"></div>
+      </div>
+    </section>
+    </div>
+
+    <div class="fullpage-sticky-wrapper" id="calisthenics">
+    <section class="ct-box ct-strong ct--calisthenics">
+      <Image src={strengthPhoto} alt="A trainer leading a bodyweight class" class="ct-strong__photo" widths={[900, 1600]} sizes="(max-width: 767px) 140vw, 80vw" />
+      <div class="ct-in">
+        <div>
+          <p class="ct-kind">calisthenics</p>
+          <h2>no weights. <br /><em class="hl">serious strength</em>.</h2>
+          <ul class="ct-nums"><li><b>0</b><span>weights</span></li><li><b>8–25</b><span>minutes, on video</span></li><li><b>6</b><span>focus areas</span></li></ul>
+          <ul class="ct-chips"><li>quick boosts</li><li>full body</li><li>upper body</li><li>core</li><li>lower body</li><li>cardio</li></ul>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="fullpage-sticky-wrapper" id="ideas">
+    <section class="ct-box ct-white ct-ideas ct--ideas">
+      <Image src={shape} alt="" class="ct-ideas__shape" width={1000} />
+      <div class="ct-in">
+        <div>
+          <p class="ct-kind">podcasts and blogs</p>
+          <h2>big ideas. <br /><em class="hl">small headphones</em>.</h2>
+          <p class="ct-say">made something already? it can find new ears and eyes here.</p>
+        </div>
+        <article class="ct-idea">
+          <Image src={podcastPhoto} alt="A smiling podcaster at her microphone" width={800} />
+          <div>
+            <p class="ct-play" aria-hidden="true"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#5E61D6" /><path d="M15 12l12 7-12 7z" fill="#fff" /></svg><i></i></p>
+            <h3>podcasts</h3><p>new episodes or your best old ones, played inside the app.</p>
+          </div>
+        </article>
+        <article class="ct-idea ct-idea--blog">
+          <Image src={blogPhoto} alt="A man writing on his laptop" width={800} />
+          <div>
+            <p class="ct-lines" aria-hidden="true"><i></i><i></i><i></i></p>
+            <h3>blogs</h3><p>articles on mind, body and habits, linked back to your own site.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    </div>
+
+    <div class="fullpage-sticky-wrapper" id="ct-get">
+    <section class="ct-box ct-get ct--ct-get">
+      <div class="ct-in ct-two">
+        <div>
+          <h2>you bring the calm. <br /><em class="hl">we bring the stage</em>.</h2>
+          <ul class="ct-gains">
+            {gains.map((g) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={g.d} /></svg><b>{g.name}</b><span>{g.text}</span></li>)}
+          </ul>
+        </div>
+        <div class="ct-phone" role="img" aria-label="Example of a teacher page in the Fullfill app">
+          <div class="ct-phone__in" aria-hidden="true">
+            <Image src={strengthPhoto} alt="" width={800} />
+            <p class="ct-name">your name</p>
+            <p>featured youtube videos</p>
+            <div class="ct-thumbs">{[1, 2, 3].map(() => <i><svg viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" /></svg></i>)}</div>
+            <p>top instagram content</p>
+            <div class="ct-thumbs"><i></i><i></i><i></i></div>
+            <span class="ct-visit">visit my website</span>
+          </div>
+          <img src={phoneFrame.src} alt="" width="640" height="1318" />
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="fullpage-sticky-wrapper" id="ct-how">
+    <section class="ct-box ct-white ct-how ct--ct-how">
+      <div class="ct-in">
+        <h2>from your mat <br class="cp-phone" /><em class="hl">to the app</em></h2>
+        <ol class="ct-path">{steps.map(([name, text]) => <li><b>{name}</b><span>{text}</span></li>)}</ol>
+      </div>
+    </section>
+    </div>
+
+    <div class="fullpage-sticky-wrapper" id="ct-ask">
+    <section class="ct-box ct-lilac ct-ask ct--ct-ask">
+      <div class="ct-in ct-two">
+        <h2>good <em class="hl">to know</em></h2>
+        <div>{questions.map(([q, a], i) => <details name="ask" open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </div>
+    </section>
+    </div>
+
+    <section class="cp-light cp-form-box" id="contribute-form">
+      <div class="cp-wrap cp-form-grid">
+        <h2 class="cp-title">show us <em class="hl">what you do</em></h2>
+        <form name="contributor" method="POST" action="https://api.web3forms.com/submit" data-ff-form class="cp-form">
+          <FormFields subject="New contributor message" />
+          <label>your name<input type="text" name="name" autocomplete="name" required /></label>
+          <label>email<input type="email" name="email" autocomplete="email" required /></label>
+          <label>what do you do?
+            <select name="what they do" required>
+              <option value="">choose</option><option>meditation</option><option>yoga</option><option>calisthenics</option><option>podcast</option><option>blog</option><option>something else</option>
+            </select>
+          </label>
+          <label>link to your work<input type="text" name="link" inputmode="url" autocapitalize="none" placeholder="paste a link" required /></label>
+          <label class="cp-wide">anything else? (optional)<textarea name="message" rows="2"></textarea></label>
+          <button class="btn-primary cp-wide" type="submit">let’s talk</button>
+        </form>
       </div>
     </section>
   </div>
-
-<script>
-  // Keep the final contributor form sized to the real footer on this page.
-  function updateContributorFooterHeight() {
-    const footer = document.getElementById('footer');
-    if (!footer) return;
-    document.documentElement.style.setProperty('--footer-height', footer.getBoundingClientRect().height + 'px');
-  }
-  updateContributorFooterHeight();
-  window.addEventListener('resize', updateContributorFooterHeight);
-  const contributorFooter = document.getElementById('footer');
-  if (contributorFooter && 'ResizeObserver' in window) {
-    new ResizeObserver(updateContributorFooterHeight).observe(contributorFooter);
-  }
-</script>
-
 </Layout>
 
-<style>
-  .legacy-contribute { --blue:var(--btn-bg); --dark:#3d4268; font-family:var(--font-urbanist); }
-  .legacy-contribute *{box-sizing:border-box}.legacy-contribute h1,.legacy-contribute h2,.legacy-contribute p{margin-top:0}.legacy-contribute h1,.legacy-contribute h2{font-family:var(--font-urbanist);font-weight:700}.legacy-contribute p{font-family:var(--font-urbanist);font-weight:400}
-  .legacy-contribute .hero{height:calc(100dvh - var(--site-header-height)) !important;min-height:0 !important;max-height:calc(100dvh - var(--site-header-height)) !important;background:var(--gradient-light);overflow:hidden;position:relative}.legacy-contribute .hero::before{content:"";position:absolute;inset:0;background-image:url('/heart-pattern.svg');background-repeat:space;background-size:88px 88px;background-position:center;opacity:.09;pointer-events:none;z-index:0;transform:rotate(-18deg) scale(1.4);inset:-20%}.legacy-contribute .hero-inner,.feature-inner,.form-inner{width:min(1200px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:inherit}.legacy-contribute .hero-inner{height:100%;min-height:0;position:relative;z-index:1}.hero-phone{display:flex;align-items:flex-end;justify-content:center;min-height:0;overflow:hidden}.hero-phone img{width:auto;max-width:none;max-height:none;height:min(78svh, 650px);object-fit:contain;margin-top:0;margin-bottom:0;transform:scale(1);transform-origin:center bottom}.hero-copy{align-self:center;padding:40px 20px 40px 0;color:#fff;transform:translateY(11vh)}.hero-copy h1{font-size:2.5rem;line-height:1.12;margin-bottom:34px}.hero-copy p{max-width:570px;font-size:1.5rem;line-height:1.4;margin-bottom:34px}
-  .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 35px 10px;border:0;border-radius:50px;text-decoration:none;text-transform:uppercase;font-size:.875rem;font-weight:700;letter-spacing:1px;transition:transform .2s ease}.button:hover{transform:translateY(-2px)}.button-light,.button-blue,.button-blue-outline,.button-dark,.button-submit{background:var(--btn-bg);color:#fff}.button:hover{background:var(--btn-bg-hover);color:#fff}
-  .feature{overflow:hidden}.feature-white{background:#fff}.feature-inner{min-height:640px}.feature-copy{align-self:center;padding:40px 30px 40px 0;color:#3d4268}.feature-copy h2{font-size:2.5rem;line-height:1.15;margin-bottom:30px}.feature-white .feature-copy h2{color:var(--color-brand)}.feature-copy p{font-size:1.25rem;line-height:1.6;margin-bottom:30px}.feature-art{position:relative;min-height:636px;display:flex;align-items:center;justify-content:center}.feature-art .shape{width:min(614px,100%);height:auto}.feature-art .circle{position:absolute;width:450px;height:450px;border-radius:50%;background-size:cover;background-position:center}
-  .feature-blogging{min-height:740px;background-image:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.12)),url('../assets/images/pages/contribute-writing.webp');background-size:cover;background-position:center}.feature-blogging .feature-inner{min-height:740px}.feature-copy-light{color:#fff;padding-left:20px;padding-right:0}.feature-copy-light h2{margin-bottom:20px}.feature-copy-light p{max-width:560px}
-  .feature-clients{background:#fff}.feature-clients .feature-inner{min-height:640px}.clients-art{min-height:540px;align-self:center;border-radius:18px;background-image:linear-gradient(135deg,rgba(94,97,214,.38),rgba(86,105,230,.34)),url('../assets/images/pages/contribute-clients.webp');background-repeat:no-repeat;background-position:center;background-size:cover;opacity:1}
-  .contribute-form{background:var(--gradient-light);color:#fff;overflow:hidden;position:relative;top:auto;height:calc(100dvh - var(--site-header-height) - var(--footer-height, 100px));min-height:0}.form-inner{height:100%;min-height:0} .form-copy{align-self:start;padding:clamp(24px,6vh,60px) 50px 40px 0}.form-copy h2{font-size:2.5rem;line-height:1.15;margin-bottom:40px;color:#fff}.legacy-form{width:100%;max-width:600px}.legacy-form input:not([type='hidden']),.legacy-form textarea{width:100%;display:block;padding:12px 0;margin-bottom:22px;border:0;border-bottom:2px solid rgba(255,255,255,.75);border-radius:0;background:transparent;color:#fff;font:400 1rem var(--font-urbanist);outline:none}.legacy-form input::placeholder,.legacy-form textarea::placeholder{color:#fff;opacity:.9}.legacy-form textarea{resize:vertical}.legacy-form [data-netlify-recaptcha='true']{margin:0 0 20px}.button-submit{background:var(--btn-bg);color:#fff;cursor:pointer}.hidden-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.form-art{min-height:0;background-image:url('../assets/images/pages/contribute-phone-form.webp');background-repeat:no-repeat;background-position:center bottom;background-size:contain}
-  @media(max-width:991px){.legacy-contribute .hero{height:calc(100svh - var(--site-header-height)) !important;min-height:0 !important;max-height:calc(100svh - var(--site-header-height)) !important}.hero-inner,.feature-inner,.form-inner{grid-template-columns:1fr}.legacy-contribute .hero-inner{height:100%;min-height:0}.hero-phone{height:52%;min-height:0}.hero-phone img{height:100%;width:auto;max-width:none;max-height:100%;object-fit:contain;margin:0}.hero-copy{padding:45px 20px 70px;text-align:center;transform:none}.hero-copy p{margin-left:auto;margin-right:auto}.feature-inner{min-height:auto}.feature-copy{text-align:center;padding:70px 25px 25px}.feature-art{min-height:500px}.feature-art .circle{width:425px;height:425px}.feature-blogging .feature-inner{min-height:740px}.feature-spacer{display:none}.feature-copy-light{text-align:left;align-self:start;padding:120px 25px 50px}.feature-clients .feature-inner{min-height:auto}.clients-art{min-height:420px;margin:0 25px 60px}.form-inner{min-height:0;height:100%;align-items:center}.form-copy{padding:28px 25px 20px}.form-copy h2{text-align:center;margin-bottom:22px}.form-art{min-height:0;height:100%;background-position:center center}}
-  @media(max-width:575px){.legacy-contribute .hero{height:calc(100svh - var(--site-header-height)) !important;min-height:0 !important;max-height:calc(100svh - var(--site-header-height)) !important}.hero-inner,.feature-inner,.form-inner{width:100%}.legacy-contribute .hero-inner{height:100%;min-height:0}.hero-phone{height:52%;min-height:0;align-items:flex-end}.hero-phone img{height:100%;width:auto;max-width:none;max-height:100%;object-fit:contain;margin:0}.hero-copy{padding:0 29px 28px;transform:none}.hero-copy h1{font-size:1.875rem}.hero-copy p{font-size:1rem;margin-bottom:28px}.feature-copy{padding:55px 29px 0}.feature-copy h2{font-size:1.875rem}.feature-copy p{font-size:1rem}.feature-art{min-height:291px}.feature-art .shape{width:100%}.feature-art .circle{width:185px;height:185px}.feature-blogging,.feature-blogging .feature-inner{min-height:650px}.feature-copy-light{padding:80px 29px 40px}.feature-clients .feature-copy{padding-bottom:35px}.clients-art{min-height:300px;margin:0 29px 50px}.contribute-form{height:calc(100dvh - var(--site-header-height) - var(--footer-height, 100px));min-height:0}.form-inner{min-height:0;height:100%;align-items:center}.form-copy{padding:20px 29px 16px}.form-copy h2{font-size:1.875rem;margin-bottom:18px;color:var(--btn-bg)}.legacy-form input:not([type='hidden']),.legacy-form textarea{margin-bottom:14px;padding:8px 0}.legacy-form textarea{rows:3}.form-art{min-height:0;height:100%;background-position:center center}}
-
-  /* The secondary phone artwork is decorative on mobile and was rendering as a small, unexplained image beneath the form. */
-  @media(max-width:767px){.legacy-contribute .form-art{display:none!important}}
-
-  /* Mobile hero follows the landing page's two-column-to-one-column pattern:
-     phone/artwork first, then left-aligned brand copy and CTA. */
-  @media(max-width:767px){
-    .legacy-contribute .hero-inner{
-      display:grid;
-      grid-template-columns:minmax(0,1fr);
-      grid-template-rows:57dvh minmax(0,1fr);
-      align-items:stretch;
-      width:100%;
-    }
-    .legacy-contribute .hero-phone{
-      grid-row:1;
-      height:auto;
-      min-height:0;
-      width:100%;
-      justify-content:flex-start;
-      align-items:flex-end;
-      padding:0 0 0 16px;
-    }
-    .legacy-contribute .hero-phone img{
-      height:100%;
-      width:auto;
-      max-width:none;
-      max-height:52dvh;
-      object-fit:contain;
-      object-position:left bottom;
-    }
-    .legacy-contribute .hero-copy{
-      grid-row:2;
-      align-self:start;
-      width:100%;
-      max-width:none;
-      padding:18px 20px 28px 32px;
-      text-align:left;
-      transform:none;
-    }
-    .legacy-contribute .hero-copy h1{
-      font-size:27.2px;
-      line-height:1.1;
-      text-align:left;
-      margin:0 0 18px;
-    }
-    .legacy-contribute .hero-copy .button{
-      align-self:flex-start;
-    }
-    .legacy-contribute .feature-inner,
-    .legacy-contribute .form-inner{
-      grid-template-columns:minmax(0,1fr);
-    }
-  }
-  @media(max-width:575px){
-    .legacy-contribute .hero-inner{
-      grid-template-rows:54dvh minmax(0,1fr);
-    }
-    .legacy-contribute .hero-phone{padding:18px 0 0 16px}
-    .legacy-contribute .hero-phone img{max-height:48dvh}
-    .legacy-contribute .hero-copy{padding:18px 20px 28px 32px}
-    .legacy-contribute .hero-copy h1{font-size:27.2px}
-  }
-
-
-
-
-  /* Contact-page heart mark pattern: H=72px, 1.92H horizontal pitch,
-     1.19H row pitch, alternate rows offset by 0.96H. */
-  .legacy-contribute .hero::before {
-    inset: 0;
-    background-repeat: repeat;
-    background-size: 180px 111.6px;
-    background-position: center;
-    opacity: .12;
-    transform: none;
-  }
-
-  /* Match the landing page's shared type scale while keeping this page's layout. */
-  .legacy-contribute .hero-copy h1,
-  .legacy-contribute .feature-copy h2,
-  .legacy-contribute .form-copy h2 {
-    font-size: var(--type-hero) !important;
-    line-height: 1.15 !important;
-    letter-spacing: 0 !important;
-  }
-  .legacy-contribute .hero-copy p,
-  .legacy-contribute .feature-copy p {
-    font-size: var(--type-body) !important;
-    line-height: 1.5 !important;
-  }
-  .legacy-contribute .button {
-    font-size: var(--type-cta) !important;
-    font-family: var(--font-open-sans);
-  }
-  .legacy-contribute .legacy-form input:not([type='hidden']),
-  .legacy-contribute .legacy-form textarea {
-    font-size: var(--type-input);
-  }
-  @media (max-width: 767px) {
-    .legacy-contribute .hero-copy h1,
-    .legacy-contribute .feature-copy h2,
-    .legacy-contribute .form-copy h2 {
-      font-size: var(--type-section) !important;
-    }
-    .legacy-contribute .hero-copy p,
-    .legacy-contribute .feature-copy p {
-      font-size: var(--type-body) !important;
-    }
-  }
-  @media (max-width: 575px) {
-    .legacy-contribute .hero-copy h1,
-    .legacy-contribute .feature-copy h2,
-    .legacy-contribute .form-copy h2 {
-      font-size: var(--type-section) !important;
-    }
-  }
-</style>
-
-
-<style>
-  /* Contributor sections: clear contrast and a simple mark beneath the form title. */
-  .legacy-contribute .feature-white .feature-copy h2 { color: var(--color-brand); }
-  .legacy-contribute .feature-white .feature-copy p { color: var(--color-brand); }
-  .legacy-contribute .feature-blogging { background-image: linear-gradient(120deg, rgba(94,97,214,.58), rgba(95,66,197,.48) 52%, rgba(106,119,255,.42)), url('../assets/images/pages/contribute-writing.webp'); }
-  .legacy-contribute .feature-blogging .feature-copy-light h2 { color: #fff; }
-  .legacy-contribute .feature-clients .feature-copy h2 { color: #3d4268; }
-  .legacy-contribute .contribute-title-icon {
-    display: block;
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    margin: -10px auto 24px;
-  }
-  @media (min-width: 768px) {
-    .legacy-contribute .contribute-title-icon { margin-left: 0; margin-right: 0; }
-  }
-</style>
-
-<style>
-  /* White contribution title with a larger icon directly beneath it. */
-  .legacy-contribute .form-copy h2 { color: #fff !important; }
-  .legacy-contribute .contribute-title-icon { width: 76px; height: 76px; margin: -2px auto 24px; }
-  @media (min-width: 768px) { .legacy-contribute .contribute-title-icon { width: 88px; height: 88px; margin-left: 0; margin-right: 0; } }
-</style>
-
-
-<style>
-  /* Reach New Clients: match the Happiness Compounds brand colour for title and body copy. */
-  .legacy-contribute .feature-clients .feature-copy h2,
-  .legacy-contribute .feature-clients .feature-copy p {
-    color: var(--color-brand) !important;
-  }
-</style>
-
-
-<style>
-  /* Keep browser autofill from replacing the transparent contributor form fields
-     with the browser's default white background and dark text. */
-  .legacy-contribute .legacy-form input:not([type='hidden']):autofill,
-  .legacy-contribute .legacy-form textarea:autofill,
-  .legacy-contribute .legacy-form input:not([type='hidden']):-webkit-autofill,
-  .legacy-contribute .legacy-form textarea:-webkit-autofill,
-  .legacy-contribute .legacy-form input:not([type='hidden']):-webkit-autofill:hover,
-  .legacy-contribute .legacy-form input:not([type='hidden']):-webkit-autofill:focus,
-  .legacy-contribute .legacy-form textarea:-webkit-autofill:hover,
-  .legacy-contribute .legacy-form textarea:-webkit-autofill:focus {
-    -webkit-text-fill-color: #fff !important;
-    caret-color: #fff;
-    background-color: transparent !important;
-    border-bottom-color: rgba(255,255,255,.75) !important;
-    box-shadow: 0 0 0 1000px transparent inset !important;
-    transition: background-color 99999s ease-out 0s;
-  }
-  .legacy-contribute .legacy-form input:not([type='hidden']):focus,
-  .legacy-contribute .legacy-form textarea:focus {
-    color: #fff;
-  }
-</style>
-
-
-
-<style>
-  /* Stronger scroll reveals: closer to the landing page's 60px / 800ms motion. */
-  @media (prefers-reduced-motion: no-preference) {
-    html.page-motion-ready .page-motion-reveal {
-      transition: opacity 900ms cubic-bezier(.19,1,.22,1), transform 900ms cubic-bezier(.19,1,.22,1);
-      transition-delay: var(--motion-delay, 0ms);
-      will-change: opacity, transform;
-    }
-    html.page-motion-ready .page-motion-reveal:not(.page-motion-visible) {
-      opacity: 0;
-      transform: translate3d(0, 60px, 0) scale(.97);
-    }
-    html.page-motion-ready .page-motion-reveal.page-motion-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    html.page-motion-ready .page-motion-from-left:not(.page-motion-visible) {
-      transform: translate3d(-72px, 0, 0) scale(.97);
-    }
-    html.page-motion-ready .page-motion-from-right:not(.page-motion-visible) {
-      transform: translate3d(72px, 0, 0) scale(.97);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .page-motion-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  }
-</style>
 <script>
-  (() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || !('IntersectionObserver' in window)) return;
+  import '../scripts/footer-height.js';
+</script>
 
-    const root = document.documentElement;
-    const page = document.querySelector('.legacy-contribute, .corporate-page');
-    if (!page) return;
-
-    const selectors = page.classList.contains('legacy-contribute')
-      ? [
-          ['.hero-phone', 'page-motion-from-left'],
-          ['.hero-copy', 'page-motion-from-right'],
-          ['.feature-white .feature-copy', ''],
-          ['.feature-white .feature-art', 'page-motion-from-right'],
-          ['.feature-blogging .feature-copy', 'page-motion-from-left'],
-          ['.feature-clients .feature-copy', ''],
-          ['.feature-clients .clients-art', 'page-motion-from-right'],
-          ['.form-copy', ''],
-          ['.form-art', 'page-motion-from-right']
-        ]
-      : [
-          ['.corp-hero__art', 'page-motion-from-left'],
-          ['.corp-hero__copy', 'page-motion-from-right'],
-          ['.corp-pressure__copy', ''],
-          ['.corp-pullquote', 'page-motion-from-right'],
-          ['.corp-pressure__chips', ''],
-          ['.corp-offer__copy', 'page-motion-from-left'],
-          ['.corp-offer__card', 'page-motion-from-right'],
-          ['.corp-section-heading', ''],
-          ['.corp-benefit', ''],
-          ['.corp-enroll__copy', 'page-motion-from-left'],
-          ['.corp-enroll__form', 'page-motion-from-right']
-        ];
-
-    const targets = [];
-    selectors.forEach(([selector, direction]) => {
-      page.querySelectorAll(selector).forEach((el, index) => {
-        if (el.dataset.pageMotionReady) return;
-        el.dataset.pageMotionReady = 'true';
-        el.classList.add('page-motion-reveal');
-        if (direction) el.classList.add(direction);
-        if (selector === '.corp-benefit') el.style.setProperty('--motion-delay', (index % 4) * 90 + 'ms');
-        targets.push(el);
+<script is:inline>
+  (function () {
+    // Safari cannot play WebM with a transparent background, so Apple browsers get an animated WebP.
+    const still = document.getElementById('corp-phone');
+    if (/Apple/.test(navigator.vendor)) {
+      window.addEventListener('load', function () {
+        const moving = new Image();
+        moving.onload = function () { still.src = moving.src; };
+        moving.src = '/images/corporate-phone.webp';
       });
-    });
-
-    if (!targets.length) return;
-    root.classList.add('page-motion-ready');
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('page-motion-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-
-    targets.forEach(el => {
-      observer.observe(el);
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
-        el.classList.add('page-motion-visible');
-        observer.unobserve(el);
-      }
-    });
+      return;
+    }
+    const video = document.createElement('video');
+    Object.assign(video, { muted: true, loop: true, autoplay: true, playsInline: true, width: 360, height: 640, className: still.className, src: '/images/corporate-phone.webm' });
+    video.setAttribute('aria-label', still.alt);
+    video.addEventListener('playing', function () { still.replaceWith(video); video.play(); }, { once: true });
+    video.play().catch(function () {});
   })();
 </script>
