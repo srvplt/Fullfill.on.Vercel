@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import { SITE_URL } from '../../site';
 import defaultImage from '../../assets/images/blog1.jpg';
 
 import "../../styles/blog-slug.css";
@@ -23,9 +24,24 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
   month: 'short',
   day: 'numeric',
 });
+
+const postUrl = `${SITE_URL}/blog/${post.id}`;
+const publisher = { '@type': 'Organization', name: 'Fullfill', url: `${SITE_URL}/` };
+const postSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  image: `${SITE_URL}${coverImage.src}`,
+  datePublished: post.data.pubDate.toISOString(),
+  author: publisher,
+  publisher,
+  mainEntityOfPage: postUrl,
+  url: postUrl,
+};
 ---
 
-<Layout title={`${post.data.title} – Fullfill`} description={post.data.description}>
+<Layout title={`${post.data.title} – Fullfill`} description={post.data.description} schema={postSchema}>
   <article class="blog-post">
     <div class="blog-post__hero site-container">
       <div class="blog-post__image-container">

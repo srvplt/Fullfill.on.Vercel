@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_URL } from '../site';
 import HeroSection from '../components/HeroSection.astro';
 import ExerciseBanner from '../components/ExerciseBanner.astro';
 import BrainCortex from '../components/BrainCortex.astro';
@@ -15,12 +16,28 @@ import FindArchetype from '../components/FindArchetype.astro';
 import InTheirWords from '../components/InTheirWords.astro';
 import LaunchSpecial from '../components/LaunchSpecial.astro';
 import PeaceOfMind from '../components/PeaceOfMind.astro';
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Fullfill',
+  description: 'A mental wellness app. Your personal trainer for a happier mind.',
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/images/og-image-2027.jpg`,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'iOS, Android',
+  sameAs: [
+    'https://apps.apple.com/app/id6757362734',
+    'https://play.google.com/store/apps/details?id=com.mycompany.fullfill2',
+  ],
+};
 ---
 
 <Layout
-  title="Fullfill: Your Personal Trainer for a Happier Mind"
+  title="Fullfill: Mental Wellness App for a Happier Mind"
   ogTitle="Fullfill: stop scrolling, start living"
   ogImage="/images/og-image-2027.jpg"
+  schema={appSchema}
 >
   <HeroSection />
   <ExerciseBanner />

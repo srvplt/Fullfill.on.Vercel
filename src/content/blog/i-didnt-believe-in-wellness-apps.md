@@ -116,7 +116,7 @@ Not 10-minute meditations. Not long routines.
 
 Just fast, practical ways to shift your state when you need it most.
 
-That's how [Fullfill](https://fullfill.me) started.
+That's how [Fullfill](/) started.
 
 ---
 
@@ -148,4 +148,4 @@ And more importantly — you're not stuck.
 
 If this resonates, I'd love to hear your experience.
 
-If you'd like to experience Fullfill in action, visit [Fullfill website](https://fullfill.me) or [download the app](https://fullfill.me/try).
+If you'd like to experience Fullfill in action, visit [Fullfill website](/) or [download the app](/try).
