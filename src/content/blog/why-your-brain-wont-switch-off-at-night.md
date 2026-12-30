@@ -102,10 +102,10 @@ Please see a GP if sleeplessness has run three nights a week for three months or
 
 ## Where Fullfill fits
 
-We built [Restful Nights](https://fullfill.me/try) on this literature rather than on atmosphere. Twenty-one short sessions covering stimulus control, the arousal loop, worry timing and morning light — not twenty-one variations on breathing slowly.
+We built [Restful Nights](/try) on this literature rather than on atmosphere. Twenty-one short sessions covering stimulus control, the arousal loop, worry timing and morning light — not twenty-one variations on breathing slowly.
 
 It teaches, then gets out of the way. No streaks. No score in the morning. Nothing to fail.
 
-The founder wrote about [the loop he couldn't switch off](https://fullfill.me/blog/i-didnt-believe-in-wellness-apps) — sleep was the first thing it took. This is the part of the answer that took longest to get right.
+The founder wrote about [the loop he couldn't switch off](/blog/i-didnt-believe-in-wellness-apps) — sleep was the first thing it took. This is the part of the answer that took longest to get right.
 
-If you'd like to try it, [download the app](https://fullfill.me/try).
+If you'd like to try it, [download the app](/try).
