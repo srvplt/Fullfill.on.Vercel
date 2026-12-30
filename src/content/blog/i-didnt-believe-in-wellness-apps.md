@@ -3,6 +3,7 @@ title: "I Didn't Believe in Wellness Apps, Until My Brain Broke"
 description: "On paper, everything was fine. Then something small happened and it spiraled into something much bigger."
 pubDate: 2026-06-10
 tags: ["wellness", "mental health", "Fullfill", "anxiety", "productivity"]
+topic: connection
 image: ../../assets/images/frinedlyanonymous2.jpg
 ---
 

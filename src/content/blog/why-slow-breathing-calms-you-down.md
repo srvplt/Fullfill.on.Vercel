@@ -3,6 +3,7 @@ title: "Why Slow Breathing Calms You Down, and What the Research Actually Shows"
 description: "Someone tells you to take a deep breath and it does nothing. Here is what the evidence says about slow breathing and the physiological sigh, and how to practise it so it helps."
 pubDate: 2026-11-07
 tags: ["breathing", "stress", "anxiety", "calmness", "evidence"]
+topic: calmness
 image: ../../assets/images/blog/why-slow-breathing-calms-you-down.jpg
 ---
 

@@ -3,6 +3,7 @@ title: "Does Gratitude Journaling Actually Work?"
 description: "Writing down what you are grateful for is everywhere. Here is what the research really found, where it falls short, and how to do it so it helps."
 pubDate: 2026-11-03
 tags: ["gratitude", "journaling", "wellbeing", "mental health", "evidence"]
+topic: connection
 image: ../../assets/images/blog/does-gratitude-journaling-actually-work.jpg
 ---
 

@@ -3,6 +3,7 @@ title: "Why New Habits Take Longer Than 21 Days, and What Makes Them Stick"
 description: "The 21-day rule is everywhere, but it was never based on habit research. Here is what the studies actually found about how long habits take, and what helps them last."
 pubDate: 2026-11-14
 tags: ["habits", "behaviour change", "control", "evidence", "routine"]
+topic: control
 image: ../../assets/images/blog/why-new-habits-take-longer-than-21-days.jpg
 ---
 

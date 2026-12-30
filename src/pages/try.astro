@@ -1,186 +1,45 @@
 ---
+import '../styles/try.css';
 import Layout from '../layouts/Layout.astro';
+
+const apple = 'https://apps.apple.com/app/id6757362734';
+// The referrer shows up in Google Play Console, so installs from the website can be counted.
+const google = (medium: string) => `https://play.google.com/store/apps/details?id=com.mycompany.fullfill2&referrer=${encodeURIComponent(`utm_source=website&utm_medium=${medium}`)}`;
 ---
 
-<Layout 
+<Layout
   title="Download Fullfill: stop scrolling, start living"
   description="Download the Fullfill app and start your personal growth journey."
   ogTitle="Fullfill: stop scrolling, start living"
   ogImage="/images/og-image-2027.jpg"
   canonicalPath="/try/"
 >
+  <script is:inline define:vars={{ apple, fromQr: google('qr'), fromPhone: google('phone') }}>
+    // Phones and tablets go straight to their store. New iPads call themselves a Mac, but only an iPad has a touch screen.
+    const ua = navigator.userAgent;
+    if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) window.location.replace(apple);
+    else if (/android/i.test(ua)) window.location.replace(location.search.includes('from=qr') ? fromQr : fromPhone);
+  </script>
 
-<script is:inline>
-  const userAgent = navigator.userAgent;
-
-  if (/iPad|iPhone|iPod/.test(userAgent)) {
-    window.location.replace("https://apps.apple.com/app/id6757362734");
-  } else if (/android/i.test(userAgent)) {
-    window.location.replace("https://play.google.com/store/apps/details?id=com.mycompany.fullfill2");
-  }
-</script>
-
-
-<section class="try-main">
-
-  <div class="try-container">
-
-    <div class="try-text">
-
-      <h1>stop scrolling.<br /><span class="accent">start living.</span></h1>
-      <p class="try-sub">download fullfill, your personal trainer for a happier mind.</p>
-
-      <div class="btn-row">
-
-        <a 
-          class="btn" 
-          href="https://apps.apple.com/app/id6757362734"
-        >
-          iOS
-        </a>
-
-        <a 
-          class="btn" 
-          href="https://play.google.com/store/apps/details?id=com.mycompany.fullfill2"
-        >
-          Android
-        </a>
-
+  <section class="dl">
+    <div class="dl-in">
+      <div class="dl-copy">
+        <h1>stop scrolling. <br /><em class="hl">start living</em>.</h1>
+        <p class="dl-sub">your personal trainer for a happier mind.</p>
+        <ol class="dl-steps">
+          <li>open your phone camera</li>
+          <li>point it at the code</li>
+          <li>tap the link</li>
+        </ol>
+        <p class="dl-or"><span>or open the store</span> <a href={apple}>app store</a> <a href={google('desktop')}>google play</a></p>
       </div>
-
+      <div class="dl-scan">
+        <div class="dl-card"><img src="/images/qr-code.png" alt="QR code to download the Fullfill app" width="1000" height="1000" /></div>
+      </div>
     </div>
-
-
-    <div class="qr-wrap">
-
-      <img 
-        class="qr" 
-        src="/images/qr-code.png" 
-        alt="Download Fullfill app QR code"
-      />
-
-    </div>
-
-
-  </div>
-
-</section>
-
-
+  </section>
 </Layout>
 
-
-<style>
-
-.try-main {
-  min-height: calc(100vh - 160px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--gradient-dark);
-  padding: 40px 20px;
-  color: white;
-}
-
-
-.try-container {
-  max-width: 900px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 60px;
-}
-
-
-.try-text {
-  flex: 1;
-}
-
-
-h1 {
-  font-family: var(--font-urbanist);
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 1.1;
-  margin: 0 0 12px;
-  color: #ffffff;
-}
-
-
-.try-sub {
-  font-family: var(--font-poppins);
-  font-size: 17px;
-  line-height: 1.55;
-  margin: 0 0 28px;
-  color: #ffffff;
-}
-
-.btn-row {
-  display: flex;
-  gap: 12px;
-}
-
-
-.btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 150px;
-  min-height: 52px;
-  padding: 0 28px;
-  background: #5E61D6;
-  border: 0;
-  border-radius: 999px;
-  color: #ffffff;
-  text-decoration: none;
-  font-family: var(--font-poppins);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-
-.btn:hover { background: #4A4DC2; }
-
-.qr-wrap {
-  flex: 1;
-  display: flex;
-  justify-content: flex-start;
-}
-
-
-.qr {
-  width: 220px;
-  background: white;
-  padding: 10px;
-  border-radius: 14px;
-}
-
-
-@media (max-width: 768px) {
-
-  .try-container {
-    flex-direction: column;
-    text-align: center;
-  }
-
-
-  .btn-row {
-    justify-content: center;
-  }
-
-
-  .qr-wrap {
-    justify-content: center;
-  }
-
-
-  h1 {
-    font-size: 32px;
-  }
-
-}
-
-</style>
+<script>
+  import '../scripts/footer-height.js';
+</script>

@@ -48,8 +48,6 @@
 .iw-card { margin:0; border-radius:24px; padding:28px; }
 .iw-card blockquote { margin:0; font-size:17px; line-height:1.6; }
 .iw-card figcaption { font-weight:600; }
-.try-main { background:var(--gradient-dark) !important; }
-.try-main h1 { font-size:clamp(32px,4vw,44px); }
 
 /* Follow-up landing-page refinements. */
 .cortex-card__label, .cortex-card__desc { color: #fff !important; }

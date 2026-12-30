@@ -3,6 +3,7 @@ title: "Rumination vs Reflection: When Thinking It Through Stops Helping"
 description: "Going over a problem can help you understand it, or keep you stuck in it. Here is what the research says separates the two, and how to tell which one you are doing."
 pubDate: 2026-11-14
 tags: ["rumination", "overthinking", "depression", "mental health", "evidence"]
+topic: clarity
 image: ../../assets/images/blog/rumination-vs-reflection.jpg
 ---
 

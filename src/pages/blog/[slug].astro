@@ -1,29 +1,25 @@
 ---
+import '../../styles/blog.css';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import BlogItem from '../../components/BlogItem.astro';
 import { SITE_URL } from '../../site';
 import defaultImage from '../../assets/images/blog1.jpg';
-
-import "../../styles/blog-slug.css";
+import { day, minutes, newestFirst } from '../../scripts/blog';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  const posts = (await getCollection('blog')).sort(newestFirst);
+  return posts.map((post) => {
+    // Read next: the same topic first, then the newest.
+    const others = posts.filter((p) => p.id !== post.id);
+    const next = [...others.filter((p) => p.data.topic === post.data.topic), ...others.filter((p) => p.data.topic !== post.data.topic)].slice(0, 3);
+    return { params: { slug: post.id }, props: { post, next } };
+  });
 }
 
-const { post } = Astro.props;
+const { post, next } = Astro.props;
 const { Content } = await render(post);
-
-const coverImage = post.data.image || defaultImage;
-const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric',
-});
 
 const postUrl = `${SITE_URL}/blog/${post.id}`;
 const publisher = { '@type': 'Organization', name: 'Fullfill', url: `${SITE_URL}/` };
@@ -32,7 +28,7 @@ const postSchema = {
   '@type': 'BlogPosting',
   headline: post.data.title,
   description: post.data.description,
-  image: `${SITE_URL}${coverImage.src}`,
+  image: `${SITE_URL}${(post.data.image || defaultImage).src}`,
   datePublished: post.data.pubDate.toISOString(),
   author: publisher,
   publisher,
@@ -42,48 +38,24 @@ const postSchema = {
 ---
 
 <Layout title={`${post.data.title} – Fullfill`} description={post.data.description} schema={postSchema}>
-  <article class="blog-post">
-    <div class="blog-post__hero site-container">
-      <div class="blog-post__image-container">
-        <Image
-          src={coverImage}
-          alt={post.data.title}
-          width={1200}
-          height={600}
-          loading="eager"
-          fetchpriority="high"
-          class="blog-post__image"
-        />
-      </div>
-    </div>
-
-    <div class="blog-post__container site-container">
-      <header class="blog-post__header">
-        <div class="blog-post__meta">
-          <time class="blog-post__date" datetime={post.data.pubDate.toISOString()}>
-            {formattedDate}
-          </time>
-          {post.data.tags && post.data.tags.length > 0 && (
-            <div class="blog-post__tags">
-              {post.data.tags.map((tag) => (
-                <span class="blog-post__tag">#{tag}</span>
-              ))}
-            </div>
-          )}
+  <div class="bl">
+    <article>
+      <header class="bl-cover">
+        <Image src={post.data.image || defaultImage} alt="" class="bl-cover__photo" widths={[900, 1600]} sizes="(max-width: 767px) 180vw, 100vw" loading="eager" fetchpriority="high" />
+        <div class="bl-in">
+          <p class="bl-meta"><a href="/blog/">blog</a> · {post.data.topic} · {minutes(post)} min</p>
+          <h1>{post.data.title.toLowerCase()}</h1>
+          <p class="bl-date"><time datetime={post.data.pubDate.toISOString()}>{day(post)}</time></p>
         </div>
-        <h1 class="blog-post__title">{post.data.title.toLowerCase()}</h1>
       </header>
-
-      <div class="blog-post__body">
-        <Content />
+      <div class="bl-body"><Content /></div>
+    </article>
+    <aside class="bl-next">
+      <div class="bl-in">
+        <h2>read <em class="hl">next</em></h2>
+        <div class="bl-grid">{next.map((p, i) => <BlogItem post={p} step={i === 1} />)}</div>
+        <p class="bl-back"><a class="btn-primary" href="/blog/">all posts</a></p>
       </div>
-
-      <div class="blog-post__footer">
-        <a href="/blog" class="blog-post__back-link">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-          back to all blogs
-        </a>
-      </div>
-    </div>
-  </article>
+    </aside>
+  </div>
 </Layout>

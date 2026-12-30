@@ -3,6 +3,7 @@ title: "Why Winter Drags Your Mood Down, and What Actually Helps"
 description: "Dark mornings and early nights can flatten your mood. Here is what the research says about winter low mood, seasonal depression and the things that make a real difference."
 pubDate: 2026-11-23
 tags: ["winter", "seasonal affective disorder", "low mood", "light", "mental health", "evidence"]
+topic: control
 image: ../../assets/images/blog/why-winter-drags-your-mood-down.jpg
 ---
 

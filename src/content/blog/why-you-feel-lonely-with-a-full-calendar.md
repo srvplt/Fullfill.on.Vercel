@@ -3,6 +3,7 @@ title: "Why You Can Feel Lonely With a Full Calendar"
 description: "You see people all day and still feel on your own. Here is what the research says about loneliness, why busy people get it too, and what actually helps."
 pubDate: 2026-11-15
 tags: ["loneliness", "connection", "friendship", "mental health", "evidence"]
+topic: connection
 image: ../../assets/images/blog/why-you-feel-lonely-with-a-full-calendar.jpg
 ---
 

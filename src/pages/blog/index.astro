@@ -1,71 +1,78 @@
 ---
+import '../../styles/blog.css';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import nightSky from '../../assets/images/banner/unsplash-1419242902214.jpg';
 import Layout from '../../layouts/Layout.astro';
-import heroBg from '../../assets/images/photo-1434030216411-0b793f4b4173.jpeg';
-import defaultImage from '../../assets/images/blog1.jpg';
+import BlogItem from '../../components/BlogItem.astro';
+import { newestFirst } from '../../scripts/blog';
 
-import "../../styles/blog-index.css";
-
-const posts = await getCollection('blog');
-const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection('blog')).sort(newestFirst);
+// Typed out one by one in the top box. Each leads to its article.
+const questions = [
+  ['why does winter drag my mood down?', 'why-winter-drags-your-mood-down'],
+  ['why won’t my brain switch off at night?', 'why-your-brain-wont-switch-off-at-night'],
+  ['why do i feel lonely with a full calendar?', 'why-you-feel-lonely-with-a-full-calendar'],
+  ['how long does a new habit really take?', 'why-new-habits-take-longer-than-21-days'],
+  ['why can’t i find my purpose?', 'why-you-cant-find-your-purpose'],
+  ['does gratitude journaling actually work?', 'does-gratitude-journaling-actually-work'],
+].map(([text, id]) => ({ text, href: `/blog/${id}/` }));
+const topics = ['calmness', 'clarity', 'control', 'connection'];
 ---
 
 <Layout title="Blog | Fullfill" description="The Fullfill blog: practical insights, tips, and tools to build mental wellness, reduce stress, and live a happier life.">
-  <div class="blog-page">
-    <section class="blog-hero">
-      <Image
-        src={heroBg}
-        alt=""
-        loading="eager"
-        fetchpriority="high"
-        class="blog-hero__bg"
-      />
-      <div class="blog-hero__overlay"></div>
-      <div class="blog-hero__content">
-        <h1 class="blog-hero__title">blog</h1>
-        <p class="blog-hero__subtitle">
-          practical insights and small steps to help you build mental wellness and live a happier life.
-        </p>
+  <div class="bl">
+    <section class="bl-top">
+      <Image src={nightSky} alt="" class="bl-top__photo" widths={[900, 1600]} sizes="(max-width: 767px) 330vw, 100vw" quality={82} loading="eager" fetchpriority="high" />
+      <span class="bl-top__mark" aria-hidden="true">?</span>
+      <div class="bl-in">
+        <h1>good questions. <br class="bl-phone" /><em class="hl">honest answers</em>.</h1>
+        <p class="bl-intro">practical insights and small steps to help you build mental wellness and live a more fulfilled life.</p>
+        <p class="bl-ask" aria-hidden="true"><span>{questions[0].text}</span></p>
+        <a class="btn-primary bl-answer" href={questions[0].href} data-questions={JSON.stringify(questions)}>read the answer</a>
       </div>
     </section>
 
-    <section class="blog-list-section site-container">
-      <div class="blog-grid">
-        {sortedPosts.map((post) => {
-          const coverImage = post.data.image || defaultImage;
-          const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-          });
-
-          return (
-            <a href={`/blog/${post.id}`} class="blog-card">
-              <div class="blog-card__image-wrapper">
-                <Image
-                  src={coverImage}
-                  alt={post.data.title}
-                  width={900}
-                  height={600}
-                  class="blog-card__image"
-                />
-              </div>
-              <div class="blog-card__content">
-                <h2 class="blog-card__title">
-                  {post.data.title.toLowerCase()}
-                </h2>
-                <div class="blog-card__meta">
-                  <span class="blog-card__date">{formattedDate}</span>
-                </div>
-                <p class="blog-card__excerpt">
-                  {post.data.description}
-                </p>
-              </div>
-            </a>
-          );
-        })}
+    <section class="bl-list">
+      <div class="bl-in">
+        <div class="bl-pills" role="group" aria-label="Choose a topic">
+          <button type="button" data-pick="" aria-pressed="true">everything</button>
+          {topics.map((t) => <button type="button" data-pick={t} aria-pressed="false">{t}</button>)}
+        </div>
+        <div class="bl-grid">
+          {posts.map((post, i) => <BlogItem post={post} step={i % 3 === 1} />)}
+        </div>
+        <p class="bl-write">got an honest answer of your own? <a href="/contribute/#contribute-form">write for us</a></p>
       </div>
     </section>
   </div>
 </Layout>
+
+<script>
+  const pills = [...document.querySelectorAll<HTMLButtonElement>('.bl-pills button')];
+  const items = [...document.querySelectorAll<HTMLElement>('.bl-grid .bl-item')];
+  pills.forEach((pill) => pill.addEventListener('click', () => {
+    const pick = pill.dataset.pick;
+    pills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+    items.forEach((item) => { item.hidden = Boolean(pick) && item.dataset.topic !== pick; });
+    items.filter((item) => !item.hidden).forEach((item, i) => item.classList.toggle('is-low', i % 3 === 1));
+  }));
+
+  // Type a question, wait, clear it, type the next one. The button always leads to the question on screen.
+  const line = document.querySelector<HTMLElement>('.bl-ask span')!;
+  const answer = document.querySelector<HTMLAnchorElement>('.bl-answer')!;
+  const questions: { text: string; href: string }[] = JSON.parse(answer.dataset.questions!);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+    (async () => {
+      for (let q = 0; ; q = (q + 1) % questions.length) {
+        const { text, href } = questions[q];
+        answer.href = href;
+        for (let n = 1; n <= text.length; n++) { line.textContent = text.slice(0, n); await wait(48); }
+        await wait(2800);
+        for (let n = text.length; n >= 0; n -= 2) { line.textContent = text.slice(0, n); await wait(16); }
+        await wait(250);
+      }
+    })();
+  }
+</script>

@@ -1,0 +1,14 @@
+---
+// One post in a blog list: a photo in a soft shape, no card around it.
+import { Image } from 'astro:assets';
+import defaultImage from '../assets/images/blog1.jpg';
+import { minutes } from '../scripts/blog';
+const { post, step = false } = Astro.props;
+---
+<a class:list={['bl-item', { 'is-low': step }]} href={`/blog/${post.id}/`} data-topic={post.data.topic}>
+  <span class="bl-shape"><Image src={post.data.image || defaultImage} alt="" width={720} height={600} /></span>
+  <span class="bl-item__text">
+    <small>{post.data.topic} · {minutes(post)} min</small>
+    <b>{post.data.title.toLowerCase()}</b>
+  </span>
+</a>

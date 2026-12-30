@@ -3,6 +3,7 @@ title: "Why Confidence Follows Action, Not the Other Way Round"
 description: "Most of us wait to feel confident before we act. The research on self-efficacy suggests it usually works the other way, and that changes what is worth practising."
 pubDate: 2026-11-11
 tags: ["confidence", "self-efficacy", "social anxiety", "mental health", "evidence"]
+topic: control
 image: ../../assets/images/blog/why-confidence-follows-action.jpg
 ---
 

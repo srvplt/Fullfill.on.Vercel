@@ -3,6 +3,7 @@ title: "Why Having Everything Can Feel Flat"
 description: "The job, the flat, the people. On paper it is all there, so why does it feel so ordinary? Here is what the research on the hedonic treadmill says, and what seems to help."
 pubDate: 2026-11-14
 tags: ["happiness", "hedonic adaptation", "wellbeing", "mental health", "evidence"]
+topic: clarity
 image: ../../assets/images/blog/why-having-everything-can-feel-flat.jpg
 ---
 
